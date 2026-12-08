@@ -8,6 +8,8 @@ const REVEAL_STAGGER_MS = 70;
 const REVEAL_MAX_DELAY_MS = 350;
 const TYPE_MS = 28;
 const THEME_REVEAL_MS = 560;
+// How long "control" and "ktrl" each stay before folding into the other.
+const MORPH_HOLD_MS = 2600;
 
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,6 +61,38 @@ function initTheme() {
       transition.finished.finally(() => root.classList.remove('theme-switching'));
     }),
   );
+}
+
+/* ---------- the headline: control folds into ktrl and back ---------- */
+
+function initMorph() {
+  const word = document.querySelector('.morph');
+  if (!word || still) return;
+  // Give each part its real width, so the width can animate to and from 0.
+  const parts = word.querySelectorAll('.m-drop, .m-grow');
+  const measure = () =>
+    parts.forEach((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      el.style.setProperty('--w', `${range.getBoundingClientRect().width}px`);
+    });
+  measure();
+  new ResizeObserver(measure).observe(word.closest('h1'));
+  let timer = 0;
+  let onScreen = true;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (onScreen && !document.hidden) timer = setTimeout(flip, MORPH_HOLD_MS);
+  };
+  const flip = () => {
+    word.classList.toggle('is-ktrl');
+    schedule();
+  };
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    schedule();
+  }).observe(word);
+  document.addEventListener('visibilitychange', schedule);
 }
 
 /* ---------- the pill takes over from the top bar ---------- */
@@ -294,6 +328,7 @@ function run(name, fn) {
 }
 
 run('theme', initTheme);
+run('morph', initMorph);
 run('pill', initPill);
 run('reveal', initReveal);
 run('blobs', initBlobs);
