@@ -177,7 +177,9 @@ export async function initStats() {
   when.textContent = timeAgo(latest.at);
   when.classList.toggle('fresh', Date.now() - new Date(latest.at).getTime() < FRESH_DAYS * 86400000);
   when.hidden = false;
-  $('.js-release-count').textContent = String(releases.length);
+  const count = $('.js-release-count');
+  count.textContent = String(releases.length);
+  if (releases.length === 1) count.nextElementSibling.textContent = 'release so far. Ktrl installs each new one by itself.';
 
   const numEl = $('.js-downloads');
   const show = () => {
