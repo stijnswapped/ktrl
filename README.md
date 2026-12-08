@@ -2,7 +2,7 @@
 
 <h1 align="center">Ktrl</h1>
 
-<p align="center"><b>One chat, eight Claude agents.</b> An orchestrator for Claude Code on your Mac.</p>
+<p align="center"><b>One window, full control.</b> An orchestrator for Claude Code on your Mac.</p>
 
 <p align="center">
   <a href="https://github.com/stijnswapped/ktrl/releases/latest"><b>Download for Mac</b></a> ·
