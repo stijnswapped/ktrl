@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .o { fill: #1d1f23 }
+    .i { fill: #cfcac0 }
+    @media (prefers-color-scheme: dark) {
+      .o { fill: #ebe9e4 }
+      .i { fill: #343b45 }
+    }
+  </style>
+  <g transform="translate(0 8)">
+    <rect class="o" x="0" y="0" width="22" height="48" rx="4" />
+    <rect x="26" y="0" width="17" height="13" rx="4" fill="#1d8a4f" />
+    <rect x="47" y="0" width="17" height="13" rx="4" fill="#e08900" />
+    <rect x="26" y="17" width="38" height="13" rx="4" fill="#3b74de" />
+    <rect class="i" x="26" y="34" width="38" height="14" rx="4" />
+  </g>
+</svg>

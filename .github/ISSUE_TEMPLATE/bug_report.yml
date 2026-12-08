@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in Ktrl doesn't work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please leave out API keys, tokens and code you can't share.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      description: The steps that lead to the problem, if you know them.
+      placeholder: |
+        1. Ask the orchestrator to …
+        2. …
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Ktrl?
+      options:
+        - Orchestrator
+        - Agents and tiles
+        - Alerts
+        - Long context
+        - Afterhours
+        - Updates
+        - Settings
+        - Installing or uninstalling
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ktrl version
+      description: In Settings → About.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: In the Apple menu → About This Mac.
+      placeholder: "macOS 26.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac
+      options:
+        - Apple Silicon
+        - Intel
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, error messages, or what the agent's terminal showed. For long context problems, the last lines of `~/.ktrl/bili/bili.log` help.
