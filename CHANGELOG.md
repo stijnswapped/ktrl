@@ -4,6 +4,37 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.2.0 — 2026-12-09
+
+### Highlights
+
+- Agents can now run on Codex, Copilot CLI, OpenCode and Gemini CLI as well as Claude Code. Pick a default for the orchestrator and for workers; the orchestrator can choose another one per task, for example when one plan is nearly used up.
+- Ktrl reads how much of each plan is used and shows it in Settings and the setup. The orchestrator uses it to send work where there's room.
+- A new look: a sidebar with your agents grouped by what they need, a profile menu for theme, usage and settings, and Settings in one big sheet.
+
+### New
+
+- Usage overview: what's left of each plan, and the tokens Ktrl's agents used per CLI, model, day and agent, with what they would cost at API prices.
+- The sidebar folds to icons or hides (⌘B, ⌘⇧B).
+- A name and colour for your profile, from your Mac's account name. No account needed.
+- Settings → Agents: an orchestrator CLI and model, a default worker CLI and model, and long context on or off for the orchestrator and off, on or "orchestrator decides" for workers.
+- The setup asks for the same choices, lists the coding CLIs it finds, and skips the Claude Code step when you don't use it.
+- New agent dialog: choose which CLI the agent runs on.
+- Claude Code's status line in Ktrl shows plan usage and when it resets, or your own status line if you have one.
+- A card after an update says what changed.
+- Restart orchestrator: one click when its CLI or model no longer matches Settings.
+- Connect Gemini CLI once, from Settings or the setup. Ktrl asks before it links its extension into Gemini.
+- A tile says so when its CLI waits on a sign-in or has hit its plan's limit, even when the CLI sends no signal.
+
+### Fixed
+
+- Claude Code's colours follow Ktrl's light and dark mode, also while a session runs and with the colour-blind and ANSI themes.
+
+### Changed
+
+- The sidebar replaces the top bar.
+- A shorter splash at launch, and a redesigned setup with a "Your name" step.
+
 ## 0.1.0 — 2026-12-08
 
 ### Highlights
