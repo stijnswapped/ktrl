@@ -528,6 +528,39 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.works-with {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.works-with a {
+  margin-right: 4px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .works-with a:hover {
+    color: var(--text-2);
+    text-decoration-color: currentColor;
+  }
+}
+.works-with span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  color: var(--text-2);
+  font-weight: 540;
+  white-space: nowrap;
+}
+
 /* the WebGL blobs; a soft gradient stands in when WebGL is missing */
 .blobs {
   position: absolute;
@@ -1705,6 +1738,128 @@ h2 {
     stroke-dashoffset: 0;
     opacity: 0;
   }
+}
+
+/* ---------- agents ---------- */
+
+.agents-scroll {
+  /* the anchor for the cells' screen-reader labels, so they scroll and clip too */
+  position: relative;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  overscroll-behavior-x: contain;
+}
+.agents-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.agent-table {
+  width: 100%;
+  min-width: 760px;
+  /* equal agent columns, whatever their notes say */
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.agent-table th,
+.agent-table td {
+  padding: 15px 14px;
+  vertical-align: middle;
+}
+.agent-table thead th:first-child {
+  width: 30%;
+}
+.agent-table thead th {
+  padding-block: 18px 14px;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.agent-table tbody th,
+.agent-table tbody td {
+  border-top: 1px solid var(--line);
+}
+.agent-table th[scope='row'] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 22px;
+  background: var(--panel);
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+}
+.agent-table th[scope='row'] small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.agent-table td {
+  text-align: center;
+  color: var(--text-2);
+}
+.agent-table td small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.agent-table .yes {
+  margin-inline: auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--done);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.agent-table .no > span[aria-hidden] {
+  color: var(--line-strong);
+  font-weight: 600;
+}
+.agent-table tbody tr th,
+.agent-table tbody tr td {
+  transition: background-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .agent-table tbody tr:hover th,
+  .agent-table tbody tr:hover td {
+    background: var(--panel-2);
+  }
+}
+/* a phone shows the labels and two agents at a time, and scrolls for more */
+@media (max-width: 760px) {
+  .agent-table {
+    min-width: 600px;
+    font-size: 13px;
+  }
+  .agent-table thead th:first-child {
+    width: 136px;
+  }
+  .agent-table th,
+  .agent-table td {
+    padding: 13px 8px;
+  }
+  .agent-table th[scope='row'] {
+    padding-left: 14px;
+    box-shadow: 1px 0 0 var(--line);
+  }
+}
+.agents-note {
+  margin: 12px 14px 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ---------- stats ---------- */

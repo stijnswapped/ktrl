@@ -86,6 +86,10 @@
             </a>
           </div>
           <p class="fineprint js-release-line" data-reveal>Free · macOS 12 or later · Apple Silicon and Intel</p>
+          <p class="works-with" data-reveal>
+            <a href="#agents">Works with</a>
+            <span>Claude Code</span><span>Codex</span><span>Copilot CLI</span><span>OpenCode</span><span>Gemini CLI</span>
+          </p>
         </div>
 
         <!-- A live sketch of Ktrl at work (the real app looks like this). -->
@@ -226,6 +230,54 @@
         </div>
       </section>
 
+      <section class="section" id="agents" aria-labelledby="agents-title">
+        <div class="wrap">
+          <h2 id="agents-title" data-reveal>Works with the agents you already have.</h2>
+          <p class="sub" data-reveal>Ktrl runs the coding CLIs you’re signed in to, and mixes them. What it can show you depends on what each one shares.</p>
+          <div class="panel-group agents" data-reveal>
+            <div class="agents-scroll" tabindex="0" role="region" aria-labelledby="agents-title">
+              <table class="agent-table">
+                <caption class="sr-only">What Ktrl can see and do with each coding agent</caption>
+                <thead>
+                  <tr><th scope="col"><span class="sr-only">What Ktrl does</span></th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Copilot CLI</th><th scope="col">OpenCode</th><th scope="col">Gemini CLI</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Runs as orchestrator or agent<small>Pick one for each, or mix them</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Live status on its tile<small>Working, needs you, done</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">What it did, in a line<small>When it finishes or asks</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Picks up after a restart<small>Resumes the same conversation</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">How much of your plan is left<small>So work goes where there’s room</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>with gh signed in</small></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span><small>no plan meter</small></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span><small>not shared</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tokens per model and day<small>With API prices for known models</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>and premium requests</small></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Long context<small>For the orchestrator</small></th>
+                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="agents-note">* Gemini CLI loads Ktrl’s hooks only from an extension. Ktrl links it once, when you click Connect in the setup or Settings.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="stats-title">
         <div class="wrap">
           <h2 id="stats-title" data-reveal>Shipped in the open.</h2>
@@ -282,7 +334,7 @@
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Which AI coding agents does it work with?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>The ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up.</p></div></div>
+              <div class="answer"><div><p>Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Is Ktrl free?<span class="pm" aria-hidden="true"></span></button></h3>
