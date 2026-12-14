@@ -4,6 +4,32 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.4.0 — 2026-12-14
+
+### Highlights
+
+- Resize everything: drag any boundary between tiles, or beside the orchestrator. Double-click a boundary to put it back, or press ⌘⇧E to even out all tiles.
+- A worker that needs you gets the keyboard, so your next key answers it. If you're busy typing elsewhere, the tile waits and says "Click or ⌘J to answer"; ⌘J jumps to each agent waiting on you.
+
+### New
+
+- Terminal scroll speed, in Settings › Appearance › Terminals and during setup, with a small terminal to try it in.
+- Setup and Settings help you give Ktrl Full Disk Access, and Ktrl warns you when your disk runs low on space.
+- The comparison line under your usage changes by itself every 5 minutes, drawn from many more books, stretches of time and reading speeds.
+
+### Fixed
+
+- Codex tiles stay readable in light and dark mode, also when you switch between them while Codex runs.
+- Worker terminals fill their tiles, without an empty band below or beside them, and small tiles keep a readable font.
+- A worker no longer shows as exited when a CLI it started inside itself ends.
+- Agents no longer take on the identity of the terminal Ktrl was started from.
+- The share card fits every stat you tick, and long values such as your plan shrink instead of being cut off.
+- A tile you bring forward with a click or ⌘1–9 takes the keyboard straight away.
+
+### Changed
+
+- The refresh button next to the comparison line is gone; it changes on its own now.
+
 ## 0.3.1 — 2026-12-14
 
 ### Fixed
