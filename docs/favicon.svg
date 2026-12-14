@@ -7,11 +7,13 @@
       .i { fill: #343b45 }
     }
   </style>
-  <g transform="translate(0 8)">
-    <rect class="o" x="0" y="0" width="22" height="48" rx="4" />
-    <rect x="26" y="0" width="17" height="13" rx="4" fill="#1d8a4f" />
-    <rect x="47" y="0" width="17" height="13" rx="4" fill="#e08900" />
-    <rect x="26" y="17" width="38" height="13" rx="4" fill="#3b74de" />
-    <rect class="i" x="26" y="34" width="38" height="14" rx="4" />
+  <g transform="translate(0 10)">
+    <rect class="o" x="0" y="0" width="20" height="44" rx="4" />
+    <rect class="i" x="24" y="0" width="16" height="12" rx="3.5" />
+    <rect class="i" x="24" y="32" width="16" height="12" rx="3.5" />
+    <rect class="i" x="48" y="16" width="16" height="12" rx="3.5" />
+    <rect x="24" y="16" width="20" height="12" rx="3.5" fill="#3b74de" />
+    <rect x="44" y="0" width="20" height="12" rx="3.5" fill="#1d8a4f" />
+    <rect x="44" y="32" width="20" height="12" rx="3.5" fill="#e08900" />
   </g>
 </svg>

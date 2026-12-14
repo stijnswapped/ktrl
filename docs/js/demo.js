@@ -1,7 +1,9 @@
 // The hero's demo: a scripted sketch of Ktrl at work. It plays only while on
 // screen; with reduced motion it shows the finished state without moving.
 
-const DESIGN_W = 1120;
+// The stage is drawn at a fixed size and scaled to fit. CSS sets it (--dw), and a
+// narrower one on phones, so the text stays readable there.
+const DEFAULT_DESIGN_W = 1120;
 const GAP = 10;
 const PAD = 12;
 const STRIP_H = 92;
@@ -56,6 +58,15 @@ export function initDemo() {
     shop: demo.querySelector('[data-agent="shop"]'),
     api: demo.querySelector('[data-agent="api"]'),
   };
+  const rows = {
+    shop: demo.querySelector('[data-row="shop"]'),
+    api: demo.querySelector('[data-row="api"]'),
+  };
+  const groups = {
+    needs: demo.querySelector('[data-group="needs"] .rows'),
+    working: demo.querySelector('[data-group="working"] .rows'),
+    done: demo.querySelector('[data-group="done"] .rows'),
+  };
   const counts = {
     working: demo.querySelector('.c-working'),
     needs: demo.querySelector('.c-needs'),
@@ -64,8 +75,11 @@ export function initDemo() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Scale the fixed-size stage to the column width.
+  const designWidth = () => parseFloat(getComputedStyle(stage).getPropertyValue('--dw')) || DEFAULT_DESIGN_W;
   new ResizeObserver(() => {
-    stage.style.setProperty('--s', String(demo.clientWidth / DESIGN_W));
+    stage.style.setProperty('--s', String(demo.clientWidth / designWidth()));
+    // The tiles are sized in pixels, so a new stage size needs them placed again.
+    if (tilesEl.dataset.layout && tilesEl.dataset.layout !== 'empty') layout(tilesEl.dataset.layout);
   }).observe(demo);
 
   /* ---- drawing helpers ---- */
@@ -92,6 +106,8 @@ export function initDemo() {
   };
   function startSession(name) {
     tiles[name].classList.add('on');
+    rows[name].classList.add('on');
+    tiles[name].querySelector('.ago').textContent = '0m';
     for (const text of SESSIONS[name]) line(termOf(name), text, 'dim');
     gap(termOf(name));
   }
@@ -110,9 +126,22 @@ export function initDemo() {
     setCount('needs', needs);
     setCount('done', done);
   }
-  function setState(name, state, label) {
+  // What each state's chip says, and how long the agent has been at it.
+  const CHIPS = { working: ['Working', '1m'], needs: ['Needs you', '2m'], done: ['Done', '3m'] };
+  function setState(name, state) {
+    const [label, ago] = CHIPS[state] ?? ['', '0m'];
     tiles[name].dataset.state = state;
     tiles[name].querySelector('.state').textContent = label;
+    if (state) tiles[name].querySelector('.ago').textContent = ago;
+    // The sidebar row follows its agent into the matching group.
+    const row = rows[name];
+    row.dataset.state = state;
+    if (state && row.parentElement !== groups[state]) {
+      groups[state].appendChild(row);
+      row.classList.remove('on');
+      void row.offsetWidth;
+      row.classList.add('on');
+    }
   }
 
   // The app's tiler, cut down to the two layouts the film uses.
@@ -139,7 +168,8 @@ export function initDemo() {
     for (const name of Object.keys(tiles)) {
       termOf(name).replaceChildren();
       tiles[name].classList.remove('on');
-      setState(name, '', '');
+      rows[name].classList.remove('on');
+      setState(name, '');
     }
     alertEl.classList.remove('on');
     setCounts(0, 0, 0);
@@ -173,12 +203,12 @@ export function initDemo() {
     line(orchTerm, '  ⎿ spawn_agent  shop · fix-flaky-checkout  (worktree)', 'dim');
     tilesEl.dataset.layout = 'two';
     startSession('shop');
-    setState('shop', 'working', 'working');
+    setState('shop', 'working');
     setCounts(1, 0, 0);
     await wait(380);
     line(orchTerm, '  ⎿ spawn_agent  api · bump-deps  (in place)', 'dim');
     startSession('api');
-    setState('api', 'working', 'working');
+    setState('api', 'working');
     setCounts(2, 0, 0);
     await wait(700);
 
@@ -206,7 +236,7 @@ export function initDemo() {
     await wait(600);
 
     // shop needs you: its tile grows into the spotlight, an alert slides in.
-    setState('shop', 'needs', 'needs input');
+    setState('shop', 'needs');
     setCounts(1, 1, 0);
     layout('spot-shop');
     gap(shop);
@@ -223,7 +253,7 @@ export function initDemo() {
     alertEl.classList.remove('on');
     prompt.remove();
     line(shop, '⏺ Bash(pnpm test checkout --repeat 50)', 'tool');
-    setState('shop', 'working', 'working');
+    setState('shop', 'working');
     setCounts(2, 0, 0);
     layout('two');
     await wait(900);
@@ -232,7 +262,7 @@ export function initDemo() {
     line(api, '  ⎿ 212 passed', 'dim');
     await wait(500);
     line(api, '✓ Bumped 14 deps. Tests pass; 2 majors skipped.', 'summary');
-    setState('api', 'done', 'done');
+    setState('api', 'done');
     setCounts(1, 0, 1);
     gap(orchTerm);
     line(orchTerm, '[ktrl] ✓ api · bump-deps finished: “Bumped 14 deps, tests pass, 2 majors skipped”', 'ktrl');
@@ -240,7 +270,7 @@ export function initDemo() {
     line(shop, '  ⎿ 50 passed', 'dim');
     await wait(500);
     line(shop, '✓ Fixed the race in the checkout test. 50/50 runs pass.', 'summary');
-    setState('shop', 'done', 'done');
+    setState('shop', 'done');
     setCounts(0, 0, 2);
     line(orchTerm, '[ktrl] ✓ shop · fix-flaky-checkout finished: “50/50 runs pass”', 'ktrl');
     await wait(900);
@@ -269,7 +299,7 @@ export function initDemo() {
       ['api', '✓ Bumped 14 deps. Tests pass; 2 majors skipped.'],
     ]) {
       startSession(name);
-      setState(name, 'done', 'done');
+      setState(name, 'done');
       line(termOf(name), summary, 'summary');
     }
     setCounts(0, 0, 2);

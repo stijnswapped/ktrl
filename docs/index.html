@@ -31,7 +31,7 @@
     <!-- The top bar scrolls away; the pill takes over once you scroll. -->
     <header class="topbar wrap">
       <a class="brand" href="#top" aria-label="Ktrl home">
-        <svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><use href="#mark" /></svg>
+        <svg class="mark" viewBox="0 0 64 44" aria-hidden="true"><use href="#mark" /></svg>
         <span class="wordmark">ktrl</span>
       </a>
       <nav class="actions" aria-label="Main">
@@ -47,7 +47,7 @@
 
     <div class="pill" aria-hidden="true" inert>
       <a class="brand" href="#top" tabindex="-1">
-        <svg class="mark" viewBox="0 0 64 48"><use href="#mark" /></svg>
+        <svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg>
         <span class="wordmark">ktrl</span>
       </a>
       <button class="icon-btn theme-toggle" type="button" tabindex="-1" aria-label="Switch theme">
@@ -98,32 +98,53 @@
           <figure class="demo" data-reveal aria-label="Ktrl at work: the orchestrator starts two agents; one needs you, both finish.">
             <div class="demo-stage">
               <div class="win" aria-hidden="true">
-                <div class="win-chrome"><i></i><i></i><i></i><span>Ktrl</span></div>
-                <div class="win-bar">
-                  <span class="wm">ktrl</span>
-                  <span class="counts">
-                    <span class="count c-working"><b>0</b> working</span>
-                    <span class="count c-needs"><b>0</b> need you</span>
-                    <span class="count c-done"><b>0</b> done</span>
-                  </span>
-                  <span class="hints">⌘0 orchestrator · ⌘1–9 agents · ⌘↩ maximize</span>
-                  <span class="bar-btn">Afterhours</span>
-                  <span class="bar-btn kbd-btn">New agent <kbd>⌘N</kbd></span>
-                </div>
-                <div class="win-body">
+                <aside class="side">
+                  <nav class="rail">
+                    <span class="lights"><i></i><i></i><i></i></span>
+                    <span class="rb on"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14" rx="1.6" /><rect x="11" y="3" width="6" height="6" rx="1.6" /><rect x="11" y="11" width="6" height="6" rx="1.6" /></svg></span>
+                    <span class="rb"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5" /><path d="m13 13 3.5 3.5" /></svg></span>
+                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M5 16V10M10 16V4M15 16v-3" /></svg></span>
+                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M15.5 11.5A6.5 6.5 0 0 1 8.5 4.5a6.5 6.5 0 1 0 7 7Z" /></svg></span>
+                    <span class="rail-sp"></span>
+                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M4 6h12M4 14h12" /><circle cx="8" cy="6" r="1.8" /><circle cx="12" cy="14" r="1.8" /></svg></span>
+                  </nav>
+                  <div class="panel">
+                    <div class="brand"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg><span class="wm">ktrl</span></div>
+                    <div class="cmdk"><span>Search or run</span><kbd>⌘K</kbd></div>
+                    <div class="newrow"><span>New agent</span><kbd>⌘N</kbd></div>
+                    <div class="grp" data-group="needs">
+                      <div class="sec"><span class="lb">Needs you</span><span class="count c-needs"><b>0</b></span></div>
+                      <div class="rows"><div class="arow" data-row="shop"><span class="dot"></span><span class="nm">fix-flaky-checkout</span></div><div class="arow" data-row="api"><span class="dot"></span><span class="nm">bump-deps</span></div></div>
+                    </div>
+                    <div class="grp" data-group="working">
+                      <div class="sec"><span class="lb">Working</span><span class="count c-working"><b>0</b></span></div>
+                      <div class="rows"></div>
+                    </div>
+                    <div class="grp" data-group="done">
+                      <div class="sec"><span class="lb">Done</span><span class="count c-done"><b>0</b></span></div>
+                      <div class="rows"></div>
+                    </div>
+                    <div class="sec sec-repos"><span class="lb">Repos</span></div>
+                    <div class="repos"><span class="repo r-shop">shop</span><span class="repo r-api">api</span><span class="repo r-web">web</span></div>
+                  </div>
+                </aside>
+                <div class="content">
                   <section class="orch">
-                    <header><span class="dot dot-done"></span>Orchestrator <em>opus 5.5</em> <strong class="ready">Ready</strong> <span class="chip">Long context</span></header>
+                    <header><span class="dot dot-done"></span><span class="title">Orchestrator</span><span class="meta">opus 5.5</span><span class="chip c-ready">Ready</span></header>
                     <div class="term orch-term"></div>
+                    <footer class="tfoot"><span>main</span><span>opus 5.5</span><span>long context</span></footer>
                   </section>
                   <section class="tiles" data-layout="empty">
                     <p class="tiles-empty">No agents yet. Ask the orchestrator for something.</p>
                     <article class="tile" data-agent="shop">
-                      <header><span class="repo r-shop">shop</span><span class="title">fix-flaky-checkout</span><span class="state"></span></header>
+                      <header><span class="dot"></span><span class="title">fix-flaky-checkout</span><span class="repo r-shop">shop</span><span class="chip state"></span></header>
                       <div class="term"></div>
+                      <footer class="tfoot"><span>ktrl/fix-flaky-checkout</span><span>opus 5.5</span><span class="ago">0m</span></footer>
                     </article>
                     <article class="tile" data-agent="api">
-                      <header><span class="repo r-api">api</span><span class="title">bump-deps</span><span class="state"></span></header>
+                      <header><span class="dot"></span><span class="title">bump-deps</span><span class="repo r-api">api</span><span class="chip state"></span></header>
                       <div class="term"></div>
+                      <footer class="tfoot"><span>main</span><span>sonnet 5.5</span><span class="ago">0m</span></footer>
                     </article>
                   </section>
                 </div>
@@ -198,6 +219,34 @@
           <h2 id="features-title" data-reveal>Built for long days of delegating.</h2>
           <p class="sub" data-reveal>The parts that make handing work to agents feel calm.</p>
           <div class="features panel-group" data-reveal>
+            <article class="feature">
+              <div>
+                <h3>A calmer look, and ⌘K.</h3>
+                <p>Modern is the new default: soft greys and floating panes. A sidebar groups your agents by state, and ⌘K starts one or jumps to it. The older looks are still in Settings.</p>
+              </div>
+              <div class="art art-look" aria-hidden="true"><i class="lk-side"></i><i class="lk-pane lk-a"></i><i class="lk-pane lk-b"></i><b>⌘K</b></div>
+            </article>
+            <article class="feature">
+              <div>
+                <h3>Skills, picked and scanned.</h3>
+                <p>Browse 11 hand-picked skills and switch them on for the orchestrator and its agents. Skills you add are scanned for risky instructions first.</p>
+              </div>
+              <div class="art art-skills" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            </article>
+            <article class="feature">
+              <div>
+                <h3>You decide who does what.</h3>
+                <p>Routing tells the orchestrator which CLIs it may use and when, and which model each one runs.</p>
+              </div>
+              <div class="art art-route" aria-hidden="true"><span><em>Claude</em><u></u></span><span><em>Codex</em><u></u></span><span><em>Gemini</em><u></u></span></div>
+            </article>
+            <article class="feature">
+              <div>
+                <h3>See where the tokens went.</h3>
+                <p>Daily tokens per CLI, your busiest hours, streaks and totals per repo. Share it as an image; your name, repos and plan stay off unless you tick them.</p>
+              </div>
+              <div class="art art-usage" aria-hidden="true"><i style="--i:0;--v:.4"></i><i style="--i:1;--v:.65"></i><i style="--i:2;--v:.5"></i><i style="--i:3;--v:.9"></i><i style="--i:4;--v:.7"></i><i style="--i:5;--v:1"></i></div>
+            </article>
             <article class="feature">
               <div>
                 <h3>It remembers the whole conversation.</h3>
@@ -334,7 +383,7 @@
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Which AI coding agents does it work with?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up.</p></div></div>
+              <div class="answer"><div><p>Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up. Routing tells it which ones it may use, and when.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Is Ktrl free?<span class="pm" aria-hidden="true"></span></button></h3>
@@ -366,7 +415,7 @@
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Where does my data go?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. Ktrl has no server and no analytics; it only asks GitHub whether there's a new version.</p></div></div>
+              <div class="answer"><div><p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">How do I uninstall it?<span class="pm" aria-hidden="true"></span></button></h3>
@@ -386,7 +435,7 @@
         <div class="foot-top">
           <div class="foot-brand">
             <a class="brand" href="#top" aria-label="Ktrl home">
-              <svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><use href="#mark" /></svg>
+              <svg class="mark" viewBox="0 0 64 44" aria-hidden="true"><use href="#mark" /></svg>
               <span class="wordmark">ktrl</span>
             </a>
             <p>One window, full control.<br />An orchestrator for your<br />AI coding agents, on your Mac.</p>
@@ -429,12 +478,14 @@
     </footer>
 
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="mark" viewBox="0 0 64 48">
-        <rect class="m-orch" x="0" y="0" width="22" height="48" rx="4" />
-        <rect class="m-done" x="26" y="0" width="17" height="13" rx="4" />
-        <rect class="m-needs" x="47" y="0" width="17" height="13" rx="4" />
-        <rect class="m-working" x="26" y="17" width="38" height="13" rx="4" />
-        <rect class="m-idle" x="26" y="34" width="38" height="14" rx="4" />
+      <symbol id="mark" viewBox="0 0 64 44">
+        <rect class="m-orch" x="0" y="0" width="20" height="44" rx="4" />
+        <rect class="m-idle" x="24" y="0" width="16" height="12" rx="3.5" />
+        <rect class="m-idle" x="24" y="32" width="16" height="12" rx="3.5" />
+        <rect class="m-idle" x="48" y="16" width="16" height="12" rx="3.5" />
+        <rect class="m-working" x="24" y="16" width="20" height="12" rx="3.5" />
+        <rect class="m-done" x="44" y="0" width="20" height="12" rx="3.5" />
+        <rect class="m-needs" x="44" y="32" width="20" height="12" rx="3.5" />
       </symbol>
     </svg>
   </body>
