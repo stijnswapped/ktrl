@@ -4,6 +4,35 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.3.0 — 2026-12-14
+
+### Highlights
+
+- A new look, Modern: soft greys, floating panes and a calmer terminal. It's the new default; Default and Swapped are still in Settings › Appearance.
+- Skills Hub: browse, scan and switch on skills for the orchestrator and its agents, with 11 hand-picked skills from Superpowers, Anthropic, Matt Pocock and Addy Osmani.
+
+### New
+
+- A new sidebar: an icon rail and a panel with your agents grouped by state and your repos. ⌘B folds it to the rail, ⌘⇧B hides it.
+- ⌘K opens a command palette: start an agent, jump to one, open Settings and more.
+- Routing: tell the orchestrator which CLIs it may use and when, and which model each one runs.
+- A detailed usage page: daily tokens per CLI, an activity calendar, your busiest hours, streaks, totals per repo, and a few comparisons to put the numbers in perspective.
+- Share your usage as an image. Pick the stats; your name, repos and plan stay off unless you tick them.
+- Usage and Afterhours open as small popovers from the rail.
+- A new logo: the app's panes, quietly drawing a K.
+- A new startup screen that builds the logo as Ktrl's checks pass.
+- Skills you add are scanned for risky instructions. The scanner downloads once, about 60 MB, the first time you open Skills.
+
+### Fixed
+
+- The sidebar no longer runs into the window's close, minimise and zoom buttons.
+- Fields in New agent, Settings and setup all share one height and line up.
+
+### Changed
+
+- Setup has two new steps: Routing and Skills.
+- A new install starts with a random avatar colour.
+
 ## 0.2.0 — 2026-12-09
 
 ### Highlights
