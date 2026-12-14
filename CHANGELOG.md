@@ -4,6 +4,12 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.3.1 — 2026-12-14
+
+### Fixed
+
+- The band along the top of the window is taller, so it's easier to grab when you move the window.
+
 ## 0.3.0 — 2026-12-14
 
 ### Highlights
