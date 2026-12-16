@@ -4,6 +4,47 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.5.0 — 2026-12-16
+
+### Highlights
+
+- Away mode, for lunch and short breaks. Press ⌘⇧A, or tell the orchestrator "going to lunch": your agents keep going and park their questions, and the window is covered until you press "I'm back". The cover shows in large type when you're back, with a tile per agent in the colour of its state. Then you see what happened while you were away, and who waits for you.
+- Answer your agents' questions from your phone. Switch it on in Settings › Phone, scan the code with your iPhone or Android phone, and you get a notification when an agent has a question while you're away. Notifications reach you anywhere; answering works on your own Wi-Fi. A phone can only answer questions: approving commands stays at your Mac. The phone app looks like Ktrl itself, with your agents as tiles, in light and dark.
+- Voice: talk with the orchestrator and hear a short answer. Hold ⌃⌥V in any app and say what you want, or press ⌃⌥⇧V for Conversation mode and run Ktrl hands-free: then you also hear it when a worker is done or asks you something. Talk through it, say "wait" or press Esc, and it is silent; say "no no, forget that" and it drops what you asked. An island at the notch shows, word by word, what Ktrl hears and says. Your voice is turned into text on your Mac; no sound leaves it. Needs macOS 26, English only for now; switch it on in Settings › Voice or in the setup.
+- Urgent notifications: when an agent asks you something, needs permission or has a plan to approve, a card comes up in the middle of the screen your pointer is on, above every app, and stays until you open or close it or the agent no longer waits. It never takes the keyboard.
+
+### New
+
+- The setup asks for the macOS permissions Ktrl really uses, says what each one is for, and shows where it stands. Switch one on in System Settings and Ktrl sees it right away. Settings › Permissions shows the same.
+- Turn on macOS notifications and Ktrl asks macOS right then. If macOS hides them, Settings › Notifications says so and opens the right page.
+- Quit halfway through the setup, or let macOS restart Ktrl for Full Disk Access, and the setup goes on where you were.
+- Away can start by itself at lunch, when the screen locks, or after some minutes without typing or the mouse. All three are off until you switch them on in Settings › Away.
+- Settings › Phone shows at a glance whether your phone and this Mac are linked, takes you through adding a phone in two numbered steps, and lists your phones, each with a Revoke button, the Wi-Fi networks you allowed, and everything a phone did. One switch stops all phone access.
+- Asked by voice, Ktrl gets a "yes" from you, spoken or clicked, before it sends, deletes, publishes, buys, merges or pushes anything.
+- Voice knows the names of your repos, what you call them, and your workers, also when they come out wrong: "Audie" becomes autie. If it isn't sure, it asks "Autie?".
+- Settings › Voice: choose Ktrl's voice from the ones on your Mac, hear each one first, set the speed, and record your own keys. Ktrl warns when another app uses them.
+- Only a small app inside Ktrl, "Ktrl Voice", gets the microphone. Your agents can't use it.
+- Settings › Notifications › Urgent notifications: choose which events are urgent, make a repo always or never urgent, switch the sound off, or show a test card.
+- Drop files on a worker or the orchestrator to put their paths in its prompt, like in Terminal. Claude Code, Codex and OpenCode attach dropped images. Nothing is sent until you press Enter. Dragged text works too.
+- Edit what you type to an agent with the Mac's text keys: ⌘⌫ deletes to the start of the line and ⌥⌫ the previous word, ⌘← and ⌘→ go to the start and end of the line, ⌥← and ⌥→ a word at a time. They work in Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode and a plain shell. Selecting with ⇧ and the arrows works in OpenCode; the other CLIs can't select in their prompt.
+
+### Fixed
+
+- The orchestrator starts when you finish the setup. Before, Ktrl opened with "The orchestrator is not running".
+- macOS no longer asks for your Desktop, Documents and Downloads folders while Ktrl is still starting. The question comes when you press Allow in the setup, after Ktrl has said why.
+- The startup screens fit. Slow checks no longer overlap or make the card grow, long steps of the setup fit their window, and a failed start says what went wrong instead of "Nothing to show".
+- A worker that needs you takes the big tile also when another tile is pinned there, or the full view when one tile fills the area. Once you've answered, the tile you had is back. Before, it stayed small as soon as you had picked a tile yourself, with a click in the sidebar or ⌘1–9.
+- An agent stops showing as waiting once you press Escape at its question, plan or permission prompt: the big tile, the urgent card and the count on the Dock icon let go of it. Before, it kept waiting until you sent it something. For Claude Code 2.1.335 or later, Codex, and Gemini CLI (unless you switched off its Dynamic Window Title setting).
+- A Gemini worker shows as idle after you press Escape or choose "No" at its permission prompt. Before, it showed as working until you sent it something. If it has another prompt open, it stays waiting.
+- When Claude asks several questions at once, its tile keeps the big place and the keyboard until you've answered them all. Before, both could go back to the orchestrator after the first answer.
+- Shift+Enter makes a new line in an agent's prompt without also sending it.
+- Ktrl no longer types an update into a message to the orchestrator that you deleted only part of with ⌃U.
+
+### Changed
+
+- Afterhours quits your chosen apps without needing permission to control them, and uninstalling Ktrl no longer needs permission to control Finder.
+- Clicking an alert card puts the keyboard in that agent's terminal, the way ⌘J does, and closes Settings if it was in the way.
+
 ## 0.4.0 — 2026-12-14
 
 ### Highlights
