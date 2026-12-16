@@ -1,5 +1,6 @@
 import { initBlobs } from './blobs.js';
 import { initDemo } from './demo.js';
+import { initNews } from './new.js';
 import { diskImage, getReleases, initStats } from './stats.js';
 
 const THEME_KEY = 'ktrl-site-theme';
@@ -334,6 +335,7 @@ run('reveal', initReveal);
 run('blobs', initBlobs);
 run('demo', initDemo);
 run('steps', initSteps);
+run('news', initNews);
 run('features', initFeatures);
 run('faq', initFaq);
 run('menu', initSplitMenu);

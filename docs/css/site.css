@@ -686,7 +686,10 @@ h1 {
   height: calc(var(--dh) * 1px);
   transform: scale(var(--s, 1));
   transform-origin: 0 0;
-  /* Inside the mockup the page's colour names mean the Modern palette. */
+}
+/* Inside a mockup the page's colour names mean the Modern palette. */
+.demo-stage,
+.mock {
   --bg: var(--m-ground);
   --panel: var(--m-surface);
   --panel-2: var(--m-surface-2);
@@ -2029,7 +2032,7 @@ h2 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--needs);
+  background: var(--done);
 }
 .art-alert .a1 {
   top: 18px;

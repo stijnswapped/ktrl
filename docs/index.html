@@ -15,6 +15,7 @@
     <meta property="og:description" content="An orchestrator for your AI coding agents, on your Mac." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/new.css" />
     <script>
       // Before first paint, so the page never flashes the wrong theme.
       try {
@@ -36,6 +37,7 @@
       </a>
       <nav class="actions" aria-label="Main">
         <a class="link" href="#how">How it works</a>
+        <a class="link" href="#new">What’s new</a>
         <a class="link" href="#faq">FAQ</a>
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode">
           <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" /></svg>
@@ -61,9 +63,9 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="blobs blobs-hero" data-cluster="hero" aria-hidden="true"></div>
         <div class="wrap hero-inner">
-          <a class="badge" href="#how" data-reveal>
+          <a class="badge" href="#new" data-reveal>
             <span class="badge-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            For your AI coding agents, on your Mac
+            New in 0.5: talk to Ktrl, hands-free
           </a>
           <h1 id="hero-title" data-reveal>
             <span class="sr-only">One window. Full control.</span>
@@ -214,6 +216,146 @@
         </div>
       </section>
 
+      <section class="section" id="new" aria-labelledby="new-title">
+        <div class="wrap">
+          <h2 id="new-title" data-reveal>Talk to it, go to lunch, answer from the couch.</h2>
+          <p class="sub" data-reveal>New in 0.5: lead your agents without sitting at the keyboard.</p>
+          <div class="news panel-group" data-reveal>
+            <article class="news-card news-voice">
+              <div class="news-copy">
+                <h3>Say it out loud.</h3>
+                <p>Hold <kbd>⌃</kbd><kbd>⌥</kbd><kbd>V</kbd> in any app and say what you want. The orchestrator gets to work, and you hear a short answer.</p>
+                <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>V</kbd> for Conversation mode and run Ktrl hands-free. Then you also hear it when an agent is done or asks you something.</p>
+                <ul class="news-facts">
+                  <li>It asks for your yes before it sends, deletes, publishes, buys, merges or pushes.</li>
+                  <li>It knows the names of your repos, also when they come out wrong.</li>
+                  <li>Your voice becomes text on your Mac. No sound leaves it.</li>
+                </ul>
+                <p class="news-note">Needs macOS 26. English only for now.</p>
+              </div>
+              <!-- The island at the notch: new.js plays a spoken request and the yes it asks for. -->
+              <div class="news-art voice-art" data-show="confirm" aria-hidden="true">
+                <div class="menubar"><b>Notes</b><span>File</span><span>Edit</span><time>10:24</time></div>
+                <i class="isl-ear"></i><i class="isl-ear isl-ear-r"></i>
+                <div class="isl">
+                  <span class="isl-icon">
+                    <svg class="isl-mic" viewBox="0 0 16 16"><path d="M8 2a2 2 0 0 1 2 2v3.5a2 2 0 0 1-4 0V4a2 2 0 0 1 2-2zM3.8 7.5a4.2 4.2 0 0 0 8.4 0M8 11.7V14" /></svg>
+                    <svg class="isl-mark" viewBox="0 0 20 14"><rect width="6" height="14" rx="1.5" /><rect x="8" y="5" width="5" height="4" rx="1.5" /><rect x="15" width="5" height="4" rx="1.5" /><rect x="15" y="10" width="5" height="4" rx="1.5" /></svg>
+                  </span>
+                  <span class="isl-sign">
+                    <span class="isl-level"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="isl-dots"><i></i><i></i><i></i></span>
+                  </span>
+                  <div class="isl-view" data-view="ask"><p class="isl-text">push the login fix in shop</p></div>
+                  <div class="isl-view" data-view="confirm">
+                    <p class="isl-text">Push the login fix in shop to main?</p>
+                    <div class="isl-row"><span>Hold the key and say yes or no</span><b>No</b><b class="isl-yes">Yes</b></div>
+                  </div>
+                  <div class="isl-view" data-view="said"><p class="isl-text">Pushed. The login fix is on main.</p></div>
+                </div>
+                <div class="keys"><span class="key"><i>⌃</i>control</span><span class="key"><i>⌥</i>option</span><span class="key key-v">V</span></div>
+              </div>
+            </article>
+
+            <article class="news-card news-away">
+              <div class="news-copy">
+                <h3>Go to lunch. They keep going.</h3>
+                <p>Press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>A</kbd>, or tell the orchestrator “going to lunch”. Your agents carry on and park their questions, behind a cover with a tile per agent in the colour of its state. Back again? You see what finished and who waits for you.</p>
+              </div>
+              <div class="news-art away-art mock" data-scene="cover" aria-hidden="true">
+                <div class="away-behind"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="cover">
+                  <span class="cover-kind"><svg viewBox="0 0 16 16"><path d="M3 6.5h8v3.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7.5h1a1.6 1.6 0 0 1 0 3.2h-1.1M5.4 4.4V2.8M8.6 4.4V2.8" /></svg>Lunch</span>
+                  <p class="cover-until">Away until<b>13:00</b></p>
+                  <div class="cover-mark"><i class="stem"></i><i data-state="done"></i><i data-state="working"></i><i data-state="working"></i><i data-state="needs"></i><i data-state="done"></i></div>
+                  <p class="cover-counts"><span><i class="c-dot"></i><b class="js-cover-working">2</b> working</span><span class="js-cover-parked"><i class="c-dot parked"></i>1 question parked</span></p>
+                  <span class="cover-back">I’m back</span>
+                </div>
+                <div class="report">
+                  <p class="report-title">While you were away<small>12:04 – 12:58 · 54 min</small></p>
+                  <p class="report-head">Waiting for you</p>
+                  <p class="report-ask"><span><i class="c-dot needs"></i><b>login-rate-limit</b><em class="repo r-api">api</em></span>How many tries before a login is blocked?</p>
+                  <p class="report-head">Finished</p>
+                  <p class="report-row"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg><b>fix-flaky-checkout</b><em class="repo r-shop">shop</em></p>
+                  <p class="report-row"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg><b>dark-mode-toggle</b><em class="repo r-web">web</em></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card news-phone">
+              <div class="news-copy">
+                <h3>Answer from your phone.</h3>
+                <p>Switch it on in Settings → Phone and scan the code with your iPhone or Android phone. When an agent has a question while you’re away, you get a notification.</p>
+                <p class="news-note">Notifications reach you anywhere; answering works on your own <span class="nowrap">Wi-Fi</span>. A phone can only answer questions: approving commands stays at your Mac.</p>
+              </div>
+              <div class="news-art phone-art mock" data-scene="ask" aria-hidden="true">
+                <div class="phone">
+                  <div class="lock">
+                    <span class="lock-day">Wednesday</span>
+                    <b class="lock-time">12:41</b>
+                    <p class="push"><span class="push-icon"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg></span><span><b>login-rate-limit has a question</b>Open Ktrl to answer.</span><time>now</time></p>
+                  </div>
+                  <div class="app">
+                    <p class="app-brand"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg>Ktrl</p>
+                    <p class="app-title js-app-title">1 question for you</p>
+                    <p class="app-sub">You are away until 13:00. Your agents keep working.</p>
+                    <div class="ask">
+                      <p class="ask-from"><i class="c-dot needs"></i><b>login-rate-limit</b><em class="repo r-api">api</em><time>2m</time></p>
+                      <div class="ask-fold ask-form"><div>
+                        <p class="ask-q">How many tries before a login is blocked?</p>
+                        <p class="ask-option" data-option="5"><i></i><span>5 tries<small>Safer, a few more resets</small></span></p>
+                        <p class="ask-option is-picked" data-option="10"><i></i><span>10 tries<small>Friendlier to typos</small></span></p>
+                        <span class="ask-go">Send answer</span>
+                      </div></div>
+                      <div class="ask-fold ask-sent"><div>
+                        <p><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></i><span><b>Sent</b>10 tries</span></p>
+                      </div></div>
+                    </div>
+                    <div class="app-tiles">
+                      <p><span><i class="c-dot"></i>Working</span><b>bump-deps</b><em class="repo r-api">api</em></p>
+                      <p class="is-done"><span><i class="c-dot done"></i>Done</span><b>dark-mode</b><em class="repo r-web">web</em></p>
+                      <p class="is-done"><span><i class="c-dot done"></i>Done</span><b>fix-checkout</b><em class="repo r-shop">shop</em></p>
+                      <p><span><i class="c-dot"></i>Working</span><b>new-footer</b><em class="repo r-web">web</em></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="news-card news-urgent">
+              <div class="news-copy">
+                <h3>Urgent gets the middle of the screen.</h3>
+                <p>When an agent asks you something, needs permission or has a plan to approve, a card comes up above every app. It stays until you open or close it, or the agent no longer waits. It never takes the keyboard, so you can finish your sentence.</p>
+              </div>
+              <div class="news-art urgent-art mock up" aria-hidden="true">
+                <div class="doc">
+                  <span class="lights"><i></i><i></i><i></i></span>
+                  <p><span class="doc-text">The new checkout is faster, so let’s switch everyone over</span><i class="doc-caret"></i></p>
+                </div>
+                <div class="urgent">
+                  <p class="urgent-head"><i><svg viewBox="0 0 16 16"><path d="M8 3.5V9M8 12h.01" /></svg></i>1 worker waiting</p>
+                  <p class="urgent-item"><span><em class="repo r-api">api</em><em class="urgent-chip">Plan approval</em></span><b>move-sessions-to-redis</b>The plan is ready: four steps, nobody gets signed out.</p>
+                  <p class="urgent-foot"><span>Close</span><span class="is-primary">Open</span></p>
+                </div>
+              </div>
+            </article>
+
+            <div class="news-card also">
+              <div class="also-head">
+                <h3>Also new</h3>
+                <a class="more" href="https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md">Full changelog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5" /></svg></a>
+              </div>
+              <ul>
+                <li><strong>Drop things on an agent</strong>Files, images and text land in its prompt. Nothing is sent until you press Enter.</li>
+                <li><strong>The Mac’s text keys</strong><span class="also-keys"><kbd>⌘⌫</kbd><kbd>⌥⌫</kbd><kbd>⌘← →</kbd><kbd>⌥← →</kbd></span> work at every agent’s prompt.</li>
+                <li><strong>A setup that picks up again</strong>It says what each macOS permission is for, and goes on where you were after a restart.</li>
+                <li><strong>Your voice, your keys</strong>Pick how Ktrl sounds and how fast it talks, and record your own keys in Settings → Voice.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="features-title">
         <div class="wrap">
           <h2 id="features-title" data-reveal>Built for long days of delegating.</h2>
@@ -264,9 +406,9 @@
             <article class="feature">
               <div>
                 <h3>Alerts that get through Focus.</h3>
-                <p>When an agent needs you, a card shows up above every app, even in a Focus mode. Several at once wait in line.</p>
+                <p>When an agent is done, a card shows up in the corner, above every app, even in a Focus mode. Several at once wait in line.</p>
               </div>
-              <div class="art art-alert" aria-hidden="true"><span class="a1"><i></i>api needs you</span><span class="a2"><i></i>shop needs you</span></div>
+              <div class="art art-alert" aria-hidden="true"><span class="a1"><i></i>api is done</span><span class="a2"><i></i>shop is done</span></div>
             </article>
             <article class="feature">
               <div>
@@ -379,7 +521,7 @@
           <div class="faq panel-group" data-reveal>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">What do I need to run Ktrl?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>A Mac with macOS 12 or later (Apple Silicon or Intel) and an AI coding agent you can sign in to, with a subscription or an API key. The first-run setup finds the ones on your Mac, and installs one and signs you in if you have none yet. Long context also needs Node.js 20 or newer.</p></div></div>
+              <div class="answer"><div><p>A Mac with macOS 12 or later (Apple Silicon or Intel) and an AI coding agent you can sign in to, with a subscription or an API key. The first-run setup finds the ones on your Mac, and installs one and signs you in if you have none yet. Long context also needs Node.js 20 or newer, and Voice needs macOS 26.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Which AI coding agents does it work with?<span class="pm" aria-hidden="true"></span></button></h3>
@@ -399,7 +541,15 @@
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">What happens when an agent needs me?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Its tile turns amber and grows so you can answer right there. If you're in another app, a card appears above everything, even in a Focus mode. When several need you, they wait in line.</p></div></div>
+              <div class="answer"><div><p>Its tile turns amber and grows so you can answer right there. If you're in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you're away, a phone you paired gets a notification when an agent has a question.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button type="button" aria-expanded="false">What do I need to talk to Ktrl?<span class="pm" aria-hidden="true"></span></button></h3>
+              <div class="answer"><div><p>A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can't use it. It's open only while you hold the key or Conversation mode is on, and the island at the notch shows it.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button type="button" aria-expanded="false">What can my phone do?<span class="pm" aria-hidden="true"></span></button></h3>
+              <div class="answer"><div><p>See your agents, read the last lines of their terminals, and answer their questions. It can't approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">What does the orchestrator remember?<span class="pm" aria-hidden="true"></span></button></h3>
@@ -415,7 +565,7 @@
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">Where does my data go?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills.</p></div></div>
+              <div class="answer"><div><p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple's or Google's push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills.</p></div></div>
             </div>
             <div class="qa">
               <h3><button type="button" aria-expanded="false">How do I uninstall it?<span class="pm" aria-hidden="true"></span></button></h3>
@@ -457,6 +607,7 @@
             <div>
               <h4>Product</h4>
               <a href="#how">How it works</a>
+              <a href="#new">What’s new</a>
               <a href="#demo">See it work</a>
               <a href="#faq">FAQ</a>
               <a class="js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">Download</a>

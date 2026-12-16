@@ -1,6 +1,8 @@
 // The hero's demo: a scripted sketch of Ktrl at work. It plays only while on
 // screen; with reduced motion it shows the finished state without moving.
 
+import { loopOnScreen, makeClock } from './film.js';
+
 // The stage is drawn at a fixed size and scaled to fit. CSS sets it (--dw), and a
 // narrower one on phones, so the text stays readable there.
 const DEFAULT_DESIGN_W = 1120;
@@ -8,44 +10,8 @@ const GAP = 10;
 const PAD = 12;
 const STRIP_H = 92;
 const MAX_LINES = 40;
-// One slow frame moves the film on by at most this much, so it never jumps.
-const MAX_STEP_MS = 250;
 
 const USER_ASK = 'fix the flaky checkout test in shop, and bump deps in api';
-
-/** A clock that only runs while the demo is playing, so pausing freezes the film. */
-function makeClock() {
-  let playing = false;
-  let now = 0;
-  let last = 0;
-  let raf = 0;
-  let waiters = [];
-
-  function tick(ts) {
-    raf = 0;
-    if (!playing) return;
-    if (last) now += Math.min(ts - last, MAX_STEP_MS);
-    last = ts;
-    const due = waiters.filter((w) => w.at <= now);
-    waiters = waiters.filter((w) => w.at > now);
-    due.forEach((w) => w.resolve());
-    raf = requestAnimationFrame(tick);
-  }
-  return {
-    wait(ms) {
-      return new Promise((resolve) => waiters.push({ at: now + ms, resolve }));
-    },
-    play() {
-      if (playing) return;
-      playing = true;
-      last = 0;
-      if (!raf) raf = requestAnimationFrame(tick);
-    },
-    pause() {
-      playing = false;
-    },
-  };
-}
 
 export function initDemo() {
   const demo = document.querySelector('.demo');
@@ -310,23 +276,6 @@ export function initDemo() {
     return;
   }
 
-  let running = false;
-  async function run() {
-    if (running) return;
-    running = true;
-    for (;;) await film();
-  }
-
-  let onScreen = false;
-  const sync = () => (onScreen && !document.hidden ? clock.play() : clock.pause());
-  new IntersectionObserver(
-    ([entry]) => {
-      onScreen = entry.isIntersecting;
-      if (onScreen) void run();
-      sync();
-    },
-    { threshold: 0.25 },
-  ).observe(demo);
-  document.addEventListener('visibilitychange', sync);
+  loopOnScreen(demo, clock, film);
   reset();
 }
