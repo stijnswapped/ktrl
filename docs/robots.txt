@@ -1,0 +1,6 @@
+# Crawlers read this file only at the root of a domain. They skip it on a
+# GitHub project page (name.github.io/ktrl/); it counts on a domain of its own.
+User-agent: *
+Allow: /
+
+Sitemap: https://stijnswapped.github.io/ktrl/sitemap.xml

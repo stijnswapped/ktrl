@@ -3,16 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ktrl: one window, full control</title>
+    <title>Ktrl: run AI coding agents in parallel on your Mac</title>
     <meta
       name="description"
-      content="Ktrl gives your AI coding agents an orchestrator. Ask for work in plain words; it starts agents in the right repos, each in its own worktree, on whichever AI you pick. Free for macOS."
+      content="Free Mac app to run multiple Claude Code, Codex and Gemini CLI agents in parallel. Start them from one chat, in git worktrees, and see who needs you."
     />
+    <!-- The site's full address. To move it, here and everywhere else it is
+         written: node scripts/site-meta.mjs --url https://example.com/ -->
+    <link rel="canonical" href="https://stijnswapped.github.io/ktrl/" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2f1ed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
+
+    <!-- What a shared link shows. The image is made by scripts/og/render.mjs. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ktrl" />
+    <meta property="og:url" content="https://stijnswapped.github.io/ktrl/" />
     <meta property="og:title" content="Ktrl: one window, full control" />
     <meta property="og:description" content="An orchestrator for your AI coding agents, on your Mac." />
+    <meta property="og:image" content="https://stijnswapped.github.io/ktrl/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ktrl: One window. Full control. Beside it the app, with a tile for each agent: one needs you, one is done, one is working." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ktrl: one window, full control" />
+    <meta name="twitter:description" content="An orchestrator for your AI coding agents, on your Mac." />
+    <meta name="twitter:image" content="https://stijnswapped.github.io/ktrl/og.png" />
+    <meta name="twitter:image:alt" content="Ktrl: One window. Full control. Beside it the app, with a tile for each agent: one needs you, one is done, one is working." />
+
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/new.css" />
@@ -25,6 +44,151 @@
       } catch {}
     </script>
     <script type="module" src="js/main.js"></script>
+
+    <!-- Made from this page by scripts/site-meta.mjs; run it after editing the FAQ. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://stijnswapped.github.io/ktrl/#app",
+            "name": "Ktrl",
+            "description": "Free Mac app to run multiple Claude Code, Codex and Gemini CLI agents in parallel. Start them from one chat, in git worktrees, and see who needs you.",
+            "url": "https://stijnswapped.github.io/ktrl/",
+            "image": "https://stijnswapped.github.io/ktrl/og.png",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS 12 or later",
+            "softwareVersion": "0.5.0",
+            "downloadUrl": "https://github.com/stijnswapped/ktrl/releases/latest",
+            "releaseNotes": "https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://stijnswapped.github.io/ktrl/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What do I need to run Ktrl?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Mac with macOS 12 or later (Apple Silicon or Intel) and an AI coding agent you can sign in to, with a subscription or an API key. The first-run setup finds the ones on your Mac, and installs one and signs you in if you have none yet. Long context also needs Node.js 20 or newer, and Voice needs macOS 26."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI coding agents does it work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up. Routing tells it which ones it may use, and when."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Ktrl free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The agents run on your own plans or API keys, so their usage counts there, the same as running them yourself."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many agents can run at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Eight by default, up to sixteen in Settings → Agents. Each agent is its own process, which usually takes 200–400 MB of memory, so your Mac sets the real limit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do agents touch my main checkout?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The orchestrator decides per task. Bigger work gets its own git worktree on a ktrl/ branch; small changes can run in place. Branches stay in your repo until you merge or delete them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when an agent needs me?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Its tile turns amber and grows so you can answer right there. If you're in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you're away, a phone you paired gets a notification when an agent has a question."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do I need to talk to Ktrl?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can't use it. It's open only while you hold the key or Conversation mode is on, and the island at the notch shows it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can my phone do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "See your agents, read the last lines of their terminals, and answer their questions. It can't approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the orchestrator remember?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Its conversation survives restarts, and it remembers your repos and their nicknames. With long context on, built on billion-context, old turns fold into summaries instead of being compacted away. Start fresh any time with New conversation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can agents keep working with the lid closed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, with Afterhours. It needs a one-time admin setup, stops when the work is done or your battery or time limit is reached, and pauses agents while the Mac is hot with the lid closed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do updates work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ktrl checks GitHub for new releases (every hour by default) and installs them in the background. It only accepts updates signed with Ktrl's own key, and never restarts while an agent is working."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does my data go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It stays on your Mac, in ~/.ktrl. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple's or Google's push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I uninstall it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Settings → About → Uninstall. It keeps your settings for a later install; the menu next to the button also deletes all of Ktrl's data, worktrees included."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work on Windows or Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not yet. Ktrl is macOS only for now."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

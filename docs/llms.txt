@@ -1,0 +1,39 @@
+# Ktrl
+
+> Ktrl is a free macOS app that runs several AI coding agents in parallel in one window. You tell one orchestrator chat what you want; it starts agents in the right repos, shows each one on its own tile, and tells you when one is done or needs you. It works with Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI.
+
+Ktrl runs the coding CLIs you already have, on your own plans or API keys. It has no server, no account and no analytics: its data stays on your Mac, in `~/.ktrl`. Agents talk to their own AI provider, as they do when you run them yourself.
+
+## Features
+
+- Orchestrator: ask for work in plain words, across several repos. It starts one agent per task, sums up the results, and can merge and push.
+- Git worktrees: bigger work gets its own git worktree on a `ktrl/` branch, so agents don't collide. Small changes can run in place.
+- Tiles: every agent has a live terminal tile. It turns amber and grows when the agent needs you, and green when it's done. Eight agents at once by default, up to sixteen in Settings.
+- Mixing CLIs: choose a default CLI and model for the orchestrator and for agents, and set rules (Routing) for which CLIs it may use and when.
+- Usage: how much is left of your Claude Code, Codex and Copilot plans, and tokens per CLI, model, day and repo. OpenCode and Gemini CLI don't share a plan limit.
+- Urgent cards: when an agent asks something, needs permission or has a plan to approve, a card comes up in the middle of the screen, above every app.
+- Away mode: agents keep working and park their questions while you're at lunch or on a break. When you're back you see what happened and who waits for you.
+- Phone: an iPhone or Android phone gets a notification when an agent has a question while you're away. Notifications arrive anywhere; answering works on your own Wi-Fi. A phone can only answer questions, not approve commands. Off until you switch it on.
+- Voice: talk to the orchestrator and hear a short answer, also hands-free. Speech becomes text on the Mac.
+- Afterhours: agents keep working with the lid closed, stop at your battery or time limit, and pause while the Mac is hot with the lid closed.
+- Skills: 11 hand-picked skills for the orchestrator and its agents. Skills you add are scanned for risky instructions.
+- Long context: for a Claude Code orchestrator, old turns fold into summaries instead of being compacted away.
+
+## Requirements
+
+- A Mac with macOS 12 or later, Apple Silicon or Intel. There is no Windows or Linux version.
+- At least one of the supported coding CLIs, with a subscription or an API key. The setup can install one for you.
+- Voice needs macOS 26 and works in English only for now.
+- Long context needs Node.js 20 or newer.
+
+## Price
+
+- Free. The agents' own usage counts on your plans or API keys.
+
+## Links
+
+- [Website](https://stijnswapped.github.io/ktrl/): what Ktrl does, with a FAQ
+- [Download](https://github.com/stijnswapped/ktrl/releases/latest): the latest release, a disk image signed and notarized by Apple
+- [All releases](https://github.com/stijnswapped/ktrl/releases)
+- [Changelog](https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md)
+- [Report a problem](https://github.com/stijnswapped/ktrl/issues/new/choose)
