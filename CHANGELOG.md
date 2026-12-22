@@ -4,6 +4,31 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.6.0 — 2026-12-22
+
+### Highlights
+
+- Coming from 0.5.0 or older? Let your workers finish before you restart into this version, for example with "Restart when agents are done". The old version doesn't save them, so this one time no worker comes back, not even one that is done. Their worktrees and branches stay, and the orchestrator picks up where it was.
+- From this version on, your agents survive a restart. Update Ktrl, and Claude Code and Codex agents come back in their own tile, in the same conversation: one that was busy checks how far it got and carries on, an open question is asked again. After you quit, or if Ktrl stops unexpectedly, a card asks whether to bring them back. Copilot CLI, OpenCode and Gemini CLI agents don't come back yet; their worktrees and branches stay. Dev servers and other background tasks stop with a restart. If Ktrl can't save them, it doesn't restart but asks; and if an agent's folder is on another branch by then, it asks before the agent goes on there.
+
+### New
+
+- Task boards: every repo has a board with your ideas, bugs, questions and work to do. Say "park: …" to the orchestrator and it becomes a card, such as ktrlc#54; "do this next: …" puts it in the Inbox, and you move it to Ready: only you approve work, take a card off the board or change what you wrote. The sidebar shows what is on each board, and ⌘T opens the one you had open last. Nothing is ever deleted: an archived card can come back.
+- What your agents find doesn't get lost: a worker that runs into a bug outside its task, an idea or an open question puts it in the Inbox of its repo's board, with files or a screenshot if it has them, and the card says which worker it was. At most five per worker, and not when there is a card like it already.
+- Start a worker from a card in Ready. You first see where it runs and everything Ktrl tells it, your rules for the repo included. Tell the orchestrator "start 54" and it opens that screen for you; only you press the button. The card then follows the work: Running with the worker's question on it if it has one, Review when it finishes or stops, and Done once you approve it or its branch is merged. A click takes you from the card to its tile and back, and the link survives a restart.
+- Drag a card to another column, or to another place in its column. With the keyboard: ⌥ and an arrow key. Every move has an Undo.
+- Click beside an open card to close it, or on another card to go to that one. What you typed is saved, and a note you had not finished is there again when you open the card.
+- Keep things with a card: paste or drop an image or a file on it, write a note, or refer to a link, a file in the repo, another card or an agent. Ktrl keeps its own copy of files up to 50 MB, so they're still there when the original moves. The orchestrator and your workers can leave things on a card too, and each one says who added it.
+
+### Fixed
+
+- Opening Ktrl a second time brings the window you have to the front. Two copies could overwrite each other's work. If the other one is version 0.5.0 or older, the new one doesn't start and asks you to quit that first.
+- If something can't be saved as you quit, for example because the disk is full, Ktrl stays open and asks what to do.
+- "It left running" lists only what an agent really left behind, such as a dev server. MCP servers and other helpers of the CLI itself are no longer in it, and a command shows as you would type it. One exception: a hook of your own that runs longer than two seconds at the end of a Codex turn can still be listed.
+- Claude Code workers get the skills you switched on in the Skills panel again.
+- In a narrow tile the name of the repo stays readable.
+- Ktrl could hang while closing if Afterhours couldn't let the Mac sleep again. It now closes, and tries again at the next start.
+
 ## 0.5.0 — 2026-12-16
 
 ### Highlights
