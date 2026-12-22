@@ -1,0 +1,209 @@
+/* Drawings made of characters. The finished drawing is real text in a <pre>,
+   so it is there before (and without) the script. js/art/engine.js draws the
+   same cells on a canvas on top, and makes them answer the pointer. */
+
+.art {
+  --a-w: var(--big-blue);
+  --a-n: var(--big-amber);
+  --a-d: var(--big-green);
+  container-type: inline-size;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.art pre {
+  margin: 0;
+  font: 500 calc(100cqw / (var(--cols) * 0.6)) / 1.15 var(--mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  color: var(--art);
+  overflow: hidden;
+}
+.art i {
+  font-style: normal;
+}
+.art .w {
+  color: var(--a-w);
+}
+.art .n {
+  color: var(--a-n);
+}
+.art .d {
+  color: var(--a-d);
+}
+.art .i {
+  color: var(--a-i);
+}
+.art .t {
+  color: var(--text);
+}
+.art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.art.live pre {
+  visibility: hidden;
+}
+
+.art-mark {
+  /* at rest, and lit up near the pointer */
+  --art: #17171a;
+  --a-i: #b4b4be;
+  --a-w: #2f6cec;
+  --a-d: #17975a;
+  --a-n: #d98a12;
+  --a-f: #d6d6dd;
+  --lit: #7d7d88;
+  --lit-t: #7d7d88;
+  --lit-i: #a3a3ae;
+  --lit-f: #b4b4bf;
+  --lit-w: #82a8f6;
+  --lit-d: #6cc398;
+  --lit-n: #eeb45c;
+  /* a multiple of 96, so each character covers whole pixels and the rows stay even */
+  width: 480px;
+  justify-self: end;
+}
+.art-mark pre {
+  line-height: 0.9; /* a cell is two wide and three tall */
+  -webkit-font-smoothing: auto; /* as heavy as on the canvas */
+}
+/* room for the characters around it: BLEED in js/art/mark.js */
+.art-mark canvas {
+  inset: calc(-100% * 6 / 44) auto auto calc(-100% * 12 / 96);
+  width: calc(100% * 120 / 96);
+  height: calc(100% * 56 / 44);
+}
+.art-word pre {
+  font-weight: 700;
+}
+.art-word {
+  --art: var(--art-strong);
+}
+.art-word.small {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .art-mark {
+    --art: #ededf0;
+    --a-i: #4c4c56;
+    --a-w: #6397f7;
+    --a-d: #35b873;
+    --a-n: #eda32e;
+    --a-f: #2b2b31;
+    --lit: #a2a2ad;
+    --lit-t: #a2a2ad;
+    --lit-i: #85858f;
+    --lit-f: #5b5b66;
+    --lit-w: #c3d8ff;
+    --lit-d: #b0efcf;
+    --lit-n: #ffdca3;
+  }
+}
+:root[data-theme='dark'] .art-mark {
+  --art: #ededf0;
+  --a-i: #4c4c56;
+  --a-w: #6397f7;
+  --a-d: #35b873;
+  --a-n: #eda32e;
+  --a-f: #2b2b31;
+  --lit: #a2a2ad;
+  --lit-t: #a2a2ad;
+  --lit-i: #85858f;
+  --lit-f: #5b5b66;
+  --lit-w: #c3d8ff;
+  --lit-d: #b0efcf;
+  --lit-n: #ffdca3;
+}
+
+/* the story: the drawing stays while its steps go by */
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .js .steps li {
+    min-height: min(68vh, 620px);
+  }
+  .js .steps h3 {
+    transition: color 260ms ease;
+  }
+  .js .steps li:not(.on) h3 {
+    color: var(--muted);
+  }
+  .js .story-art {
+    position: sticky;
+    top: calc(var(--bar-h) + max(24px, (100vh - var(--bar-h) - 660px) / 2));
+  }
+}
+.story-art {
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+}
+
+@media (max-width: 1399px), (max-resolution: 1.4dppx) {
+  .art-mark {
+    width: 384px;
+  }
+}
+@media (max-width: 1199px) {
+  .hero-head {
+    gap: 40px;
+  }
+  .art-mark {
+    width: 288px;
+  }
+}
+@media (max-width: 899px) {
+  .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .art-mark {
+    justify-self: center;
+  }
+}
+/* narrow: the drawing on top, and the steps come up from under it */
+@media (max-width: 699px) {
+  .story {
+    overflow: clip;
+  }
+  .story-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .story-art {
+    order: -1;
+    justify-self: center;
+    max-width: 440px;
+    margin-top: 20px;
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+    .js .story-art {
+      top: calc(var(--bar-h) + 12px);
+      z-index: 2;
+      max-width: 42vh;
+    }
+    .js .story-art::before {
+      content: '';
+      position: absolute;
+      inset: -13px -50vw -14px;
+      z-index: -1;
+      background: linear-gradient(var(--ground) calc(100% - 14px), transparent);
+    }
+    .js .steps li {
+      min-height: 35vh;
+      justify-content: flex-start;
+      padding-top: 28px;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .art-word.wide {
+    display: none;
+  }
+  .art-word.small {
+    display: block;
+  }
+}

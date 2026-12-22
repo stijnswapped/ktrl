@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .o { fill: #1d1f23 }
-    .i { fill: #cfcac0 }
+    .o { fill: #17171a }
+    .i { fill: #d1d1d3 }
     @media (prefers-color-scheme: dark) {
-      .o { fill: #ebe9e4 }
-      .i { fill: #343b45 }
+      .o { fill: #ededf0 }
+      .i { fill: #45454b }
     }
   </style>
   <g transform="translate(0 10)">
@@ -12,8 +12,8 @@
     <rect class="i" x="24" y="0" width="16" height="12" rx="3.5" />
     <rect class="i" x="24" y="32" width="16" height="12" rx="3.5" />
     <rect class="i" x="48" y="16" width="16" height="12" rx="3.5" />
-    <rect x="24" y="16" width="20" height="12" rx="3.5" fill="#3b74de" />
-    <rect x="44" y="0" width="20" height="12" rx="3.5" fill="#1d8a4f" />
-    <rect x="44" y="32" width="20" height="12" rx="3.5" fill="#e08900" />
+    <rect x="24" y="16" width="20" height="12" rx="3.5" fill="#4f86ee" />
+    <rect x="44" y="0" width="20" height="12" rx="3.5" fill="#2cab69" />
+    <rect x="44" y="32" width="20" height="12" rx="3.5" fill="#eb9c22" />
   </g>
 </svg>

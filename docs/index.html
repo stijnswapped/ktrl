@@ -12,35 +12,43 @@
          written: node scripts/site-meta.mjs --url https://example.com/ -->
     <link rel="canonical" href="https://stijnswapped.github.io/ktrl/" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f2f1ed" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
 
     <!-- What a shared link shows. The image is made by scripts/og/render.mjs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ktrl" />
     <meta property="og:url" content="https://stijnswapped.github.io/ktrl/" />
-    <meta property="og:title" content="Ktrl: one window, full control" />
-    <meta property="og:description" content="An orchestrator for your AI coding agents, on your Mac." />
+    <meta property="og:title" content="Ktrl: talk to one agent, it runs the rest" />
+    <meta property="og:description" content="A free Mac app that runs Claude Code, Codex and other coding agents side by side." />
     <meta property="og:image" content="https://stijnswapped.github.io/ktrl/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ktrl: One window. Full control. Beside it the app, with a tile for each agent: one needs you, one is done, one is working." />
+    <meta property="og:image:alt" content="Ktrl: Talk to one agent. It runs the rest. Beside it the Ktrl logo, drawn in characters: one tall pane and six tiles, in blue, green and amber." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ktrl: one window, full control" />
-    <meta name="twitter:description" content="An orchestrator for your AI coding agents, on your Mac." />
+    <meta name="twitter:title" content="Ktrl: talk to one agent, it runs the rest" />
+    <meta name="twitter:description" content="A free Mac app that runs Claude Code, Codex and other coding agents side by side." />
     <meta name="twitter:image" content="https://stijnswapped.github.io/ktrl/og.png" />
-    <meta name="twitter:image:alt" content="Ktrl: One window. Full control. Beside it the app, with a tile for each agent: one needs you, one is done, one is working." />
+    <meta name="twitter:image:alt" content="Ktrl: Talk to one agent. It runs the rest. Beside it the Ktrl logo, drawn in characters: one tall pane and six tiles, in blue, green and amber." />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/site.css" />
-    <link rel="stylesheet" href="css/new.css" />
+    <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/buttons.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/sketches.css" />
+    <link rel="stylesheet" href="css/routing.css" />
+    <link rel="stylesheet" href="css/board.css" />
+    <link rel="stylesheet" href="css/restart.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/art.css" />
     <script>
       // Before first paint, so the page never flashes the wrong theme.
+      document.documentElement.classList.add('js');
       try {
         const saved = localStorage.getItem('ktrl-site-theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-        document.documentElement.classList.add('js');
       } catch {}
     </script>
     <script type="module" src="js/main.js"></script>
@@ -59,7 +67,7 @@
             "image": "https://stijnswapped.github.io/ktrl/og.png",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "macOS 12 or later",
-            "softwareVersion": "0.5.0",
+            "softwareVersion": "0.6.0",
             "downloadUrl": "https://github.com/stijnswapped/ktrl/releases/latest",
             "releaseNotes": "https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md",
             "offers": {
@@ -98,6 +106,22 @@
               },
               {
                 "@type": "Question",
+                "name": "Does it work on Windows or Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not yet. Ktrl is macOS only for now."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I uninstall it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Settings → About → Uninstall. It keeps your settings for a later install; the menu next to the button also deletes all of Ktrl’s data, worktrees included."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "How many agents can run at once?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -109,7 +133,7 @@
                 "name": "Do agents touch my main checkout?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The orchestrator decides per task. Bigger work gets its own git worktree on a ktrl/ branch; small changes can run in place. Branches stay in your repo until you merge or delete them."
+                  "text": "The orchestrator decides per task. Bigger work, or work in a repo where another agent is already busy, gets its own git worktree on a ktrl/ branch; small changes can run in place. Branches stay in your repo until you merge or delete them."
                 }
               },
               {
@@ -117,23 +141,7 @@
                 "name": "What happens when an agent needs me?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Its tile turns amber and grows so you can answer right there. If you're in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you're away, a phone you paired gets a notification when an agent has a question."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What do I need to talk to Ktrl?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can't use it. It's open only while you hold the key or Conversation mode is on, and the island at the notch shows it."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What can my phone do?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "See your agents, read the last lines of their terminals, and answer their questions. It can't approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone."
+                  "text": "Its tile turns amber and grows so you can answer right there. If you’re in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you’re away, a phone you paired gets a notification when an agent has a question."
                 }
               },
               {
@@ -141,7 +149,7 @@
                 "name": "What does the orchestrator remember?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Its conversation survives restarts, and it remembers your repos and their nicknames. With long context on, built on billion-context, old turns fold into summaries instead of being compacted away. Start fresh any time with New conversation."
+                  "text": "With Claude Code, Codex, Copilot CLI or OpenCode, its conversation survives a restart; Gemini CLI starts a new one. It remembers your repos and their nicknames. With long context on, built on billion-context, old turns fold into summaries instead of being compacted away. Start fresh any time with New conversation."
                 }
               },
               {
@@ -154,10 +162,34 @@
               },
               {
                 "@type": "Question",
-                "name": "How do updates work?",
+                "name": "Can I plan work for later?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ktrl checks GitHub for new releases (every hour by default) and installs them in the background. It only accepts updates signed with Ktrl's own key, and never restarts while an agent is working."
+                  "text": "Yes. Every repo has a task board with Inbox, Ideas, Ready, Running, Review and Done. You, the orchestrator and your agents can add cards. Only you move a card to Ready, and only you start an agent on it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my agents when Ktrl restarts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Claude Code and Codex agents come back in their own tile, in the same conversation: by themselves after an update, and after you quit or after a crash once you press “Bring them back”. Copilot CLI, OpenCode and Gemini CLI agents don’t come back yet, but their worktrees and branches stay. Dev servers and other background tasks stop. If Ktrl can’t save your agents, it doesn’t restart but asks. Coming from 0.5.0 or older? Let your agents finish before that one update, because the old version doesn’t save them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do I need to talk to Ktrl?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can’t use it. It’s open only while you hold the key or Conversation mode is on, and the island at the notch shows it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can my phone do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "See your agents, read the last lines of their terminals, and answer their questions. It can’t approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone."
                 }
               },
               {
@@ -165,23 +197,15 @@
                 "name": "Where does my data go?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "It stays on your Mac, in ~/.ktrl. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple's or Google's push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills."
+                  "text": "It stays on your Mac, in ~/.ktrl. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple’s or Google’s push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there’s a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How do I uninstall it?",
+                "name": "How do updates work?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Settings → About → Uninstall. It keeps your settings for a later install; the menu next to the button also deletes all of Ktrl's data, worktrees included."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does it work on Windows or Linux?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Not yet. Ktrl is macOS only for now."
+                  "text": "Ktrl checks GitHub for new releases (every hour by default) and installs them in the background. It only accepts updates signed with Ktrl’s own key. You choose when it restarts: right away, or by itself once your agents are done."
                 }
               }
             ]
@@ -191,607 +215,6 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <!-- The top bar scrolls away; the pill takes over once you scroll. -->
-    <header class="topbar wrap">
-      <a class="brand" href="#top" aria-label="Ktrl home">
-        <svg class="mark" viewBox="0 0 64 44" aria-hidden="true"><use href="#mark" /></svg>
-        <span class="wordmark">ktrl</span>
-      </a>
-      <nav class="actions" aria-label="Main">
-        <a class="link" href="#how">How it works</a>
-        <a class="link" href="#new">What’s new</a>
-        <a class="link" href="#faq">FAQ</a>
-        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode">
-          <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" /></svg>
-          <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" /><path d="M10 2.5v1.7M10 15.8v1.7M2.5 10h1.7M15.8 10h1.7M4.7 4.7l1.2 1.2M14.1 14.1l1.2 1.2M4.7 15.3l1.2-1.2M14.1 5.9l1.2-1.2" /></svg>
-        </button>
-        <a class="btn btn-ghost js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">Download</a>
-      </nav>
-    </header>
-
-    <div class="pill" aria-hidden="true" inert>
-      <a class="brand" href="#top" tabindex="-1">
-        <svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg>
-        <span class="wordmark">ktrl</span>
-      </a>
-      <button class="icon-btn theme-toggle" type="button" tabindex="-1" aria-label="Switch theme">
-        <svg class="i-moon" viewBox="0 0 20 20"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" /></svg>
-        <svg class="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2" /><path d="M10 2.5v1.7M10 15.8v1.7M2.5 10h1.7M15.8 10h1.7M4.7 4.7l1.2 1.2M14.1 14.1l1.2 1.2M4.7 15.3l1.2-1.2M14.1 5.9l1.2-1.2" /></svg>
-      </button>
-      <a class="btn btn-ghost btn-sm js-download" href="https://github.com/stijnswapped/ktrl/releases/latest" tabindex="-1">Download</a>
-    </div>
-
-    <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="blobs blobs-hero" data-cluster="hero" aria-hidden="true"></div>
-        <div class="wrap hero-inner">
-          <a class="badge" href="#new" data-reveal>
-            <span class="badge-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            New in 0.5: talk to Ktrl, hands-free
-          </a>
-          <h1 id="hero-title" data-reveal>
-            <span class="sr-only">One window. Full control.</span>
-            <span class="h1-line" aria-hidden="true">One window.</span>
-            <!-- "control" folds into "ktrl" and back: con becomes k, the o drops out. -->
-            <span class="h1-line accent" aria-hidden="true">Full <span class="morph"><span class="m-grow">k</span><span class="m-drop">con</span>tr<span class="m-drop">o</span>l</span>.</span>
-          </h1>
-          <p class="lede" data-reveal>
-            Ktrl gives your AI coding agents an orchestrator. Ask for work in plain words, and it starts agents in
-            the right repos, on whichever AI you pick. Tiles turn green when they're done and grow when they need you.
-          </p>
-          <div class="cta" data-reveal>
-            <a class="btn btn-primary btn-lg js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">
-              <svg class="apple" viewBox="0 0 16 19" aria-hidden="true"><path d="M13.3 10.1c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C3.8 4.9 2.4 5.8 1.6 7.2c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.2-.9-2.2-3.7ZM11.1 3.3c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3Z" /></svg>
-              Download for Mac
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#demo">
-              <svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6 3 1.8Z" /></svg>
-              See it work
-            </a>
-          </div>
-          <p class="fineprint js-release-line" data-reveal>Free · macOS 12 or later · Apple Silicon and Intel</p>
-          <p class="works-with" data-reveal>
-            <a href="#agents">Works with</a>
-            <span>Claude Code</span><span>Codex</span><span>Copilot CLI</span><span>OpenCode</span><span>Gemini CLI</span>
-          </p>
-        </div>
-
-        <!-- A live sketch of Ktrl at work (the real app looks like this). -->
-        <div class="wrap demo-wrap" id="demo">
-          <div class="blobs blobs-demo" data-cluster="demo" aria-hidden="true"></div>
-          <figure class="demo" data-reveal aria-label="Ktrl at work: the orchestrator starts two agents; one needs you, both finish.">
-            <div class="demo-stage">
-              <div class="win" aria-hidden="true">
-                <aside class="side">
-                  <nav class="rail">
-                    <span class="lights"><i></i><i></i><i></i></span>
-                    <span class="rb on"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14" rx="1.6" /><rect x="11" y="3" width="6" height="6" rx="1.6" /><rect x="11" y="11" width="6" height="6" rx="1.6" /></svg></span>
-                    <span class="rb"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5" /><path d="m13 13 3.5 3.5" /></svg></span>
-                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M5 16V10M10 16V4M15 16v-3" /></svg></span>
-                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M15.5 11.5A6.5 6.5 0 0 1 8.5 4.5a6.5 6.5 0 1 0 7 7Z" /></svg></span>
-                    <span class="rail-sp"></span>
-                    <span class="rb"><svg viewBox="0 0 20 20"><path d="M4 6h12M4 14h12" /><circle cx="8" cy="6" r="1.8" /><circle cx="12" cy="14" r="1.8" /></svg></span>
-                  </nav>
-                  <div class="panel">
-                    <div class="brand"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg><span class="wm">ktrl</span></div>
-                    <div class="cmdk"><span>Search or run</span><kbd>⌘K</kbd></div>
-                    <div class="newrow"><span>New agent</span><kbd>⌘N</kbd></div>
-                    <div class="grp" data-group="needs">
-                      <div class="sec"><span class="lb">Needs you</span><span class="count c-needs"><b>0</b></span></div>
-                      <div class="rows"><div class="arow" data-row="shop"><span class="dot"></span><span class="nm">fix-flaky-checkout</span></div><div class="arow" data-row="api"><span class="dot"></span><span class="nm">bump-deps</span></div></div>
-                    </div>
-                    <div class="grp" data-group="working">
-                      <div class="sec"><span class="lb">Working</span><span class="count c-working"><b>0</b></span></div>
-                      <div class="rows"></div>
-                    </div>
-                    <div class="grp" data-group="done">
-                      <div class="sec"><span class="lb">Done</span><span class="count c-done"><b>0</b></span></div>
-                      <div class="rows"></div>
-                    </div>
-                    <div class="sec sec-repos"><span class="lb">Repos</span></div>
-                    <div class="repos"><span class="repo r-shop">shop</span><span class="repo r-api">api</span><span class="repo r-web">web</span></div>
-                  </div>
-                </aside>
-                <div class="content">
-                  <section class="orch">
-                    <header><span class="dot dot-done"></span><span class="title">Orchestrator</span><span class="meta">opus 5.5</span><span class="chip c-ready">Ready</span></header>
-                    <div class="term orch-term"></div>
-                    <footer class="tfoot"><span>main</span><span>opus 5.5</span><span>long context</span></footer>
-                  </section>
-                  <section class="tiles" data-layout="empty">
-                    <p class="tiles-empty">No agents yet. Ask the orchestrator for something.</p>
-                    <article class="tile" data-agent="shop">
-                      <header><span class="dot"></span><span class="title">fix-flaky-checkout</span><span class="repo r-shop">shop</span><span class="chip state"></span></header>
-                      <div class="term"></div>
-                      <footer class="tfoot"><span>ktrl/fix-flaky-checkout</span><span>opus 5.5</span><span class="ago">0m</span></footer>
-                    </article>
-                    <article class="tile" data-agent="api">
-                      <header><span class="dot"></span><span class="title">bump-deps</span><span class="repo r-api">api</span><span class="chip state"></span></header>
-                      <div class="term"></div>
-                      <footer class="tfoot"><span>main</span><span>sonnet 5.5</span><span class="ago">0m</span></footer>
-                    </article>
-                  </section>
-                </div>
-              </div>
-              <div class="alert" aria-hidden="true">
-                <span class="alert-dot"></span>
-                <div>
-                  <strong>shop · fix-flaky-checkout needs you</strong>
-                  <span>Run <code>pnpm test checkout --repeat 50</code>?</span>
-                </div>
-              </div>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="wrap">
-          <h2 id="how-title" data-reveal>From one message to finished branches.</h2>
-          <p class="sub" data-reveal>Say what you want once. Ktrl splits it up, runs it, and tells you how it went.</p>
-          <div class="steps panel-group" data-reveal>
-            <div class="step-list" role="tablist" aria-label="How Ktrl works">
-              <button class="step" role="tab" id="step-1" aria-controls="step-view" aria-selected="true" data-step="0">
-                <span class="num">01</span>
-                <span class="step-text">
-                  <span class="step-title">Ask in plain words</span>
-                  <span class="step-body"><span>Tell the orchestrator what you want, across as many repos as you like. It finds them by name and remembers them.</span><i class="progress"><b></b></i></span>
-                </span>
-                <span class="pm" aria-hidden="true"></span>
-              </button>
-              <button class="step" role="tab" id="step-2" aria-controls="step-view" aria-selected="false" data-step="1">
-                <span class="num">02</span>
-                <span class="step-text">
-                  <span class="step-title">Agents get to work</span>
-                  <span class="step-body"><span>It starts one agent per task, each in its own git worktree on a <code>ktrl/</code> branch, so nothing collides.</span><i class="progress"><b></b></i></span>
-                </span>
-                <span class="pm" aria-hidden="true"></span>
-              </button>
-              <button class="step" role="tab" id="step-3" aria-controls="step-view" aria-selected="false" data-step="2">
-                <span class="num">03</span>
-                <span class="step-text">
-                  <span class="step-title">Answer, review, ship</span>
-                  <span class="step-body"><span>A tile grows when its agent needs you and turns green when it's done. The orchestrator sums it up and can merge and push.</span><i class="progress"><b></b></i></span>
-                </span>
-                <span class="pm" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="step-view" id="step-view" role="tabpanel" aria-labelledby="step-1">
-              <div class="scene scene-ask" data-scene="0">
-                <div class="ask-box">
-                  <span class="ask-text">fix the flaky checkout test in shop, and bump deps in api</span><span class="caret"></span>
-                  <span class="ask-send" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" /></svg></span>
-                </div>
-                <div class="ask-repos"><span class="repo r-shop">shop</span><span class="repo r-api">api</span><span class="ask-found">2 repos found</span></div>
-              </div>
-              <div class="scene scene-spawn" data-scene="1">
-                <div class="mini-tile"><span class="dot dot-working"></span><span class="repo r-shop">shop</span><code>ktrl/fix-flaky-checkout</code></div>
-                <div class="mini-tile"><span class="dot dot-working"></span><span class="repo r-api">api</span><code>in place</code></div>
-                <div class="mini-tile"><span class="dot dot-working"></span><span class="repo r-web">web</span><code>ktrl/dark-mode-toggle</code></div>
-              </div>
-              <div class="scene scene-ship" data-scene="2">
-                <div class="mini-tile big"><span class="dot"></span><span class="repo r-shop">shop</span><span class="ship-label"></span></div>
-                <p class="ship-summary">✓ Fixed the race in the checkout test. 50/50 runs pass.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="new" aria-labelledby="new-title">
-        <div class="wrap">
-          <h2 id="new-title" data-reveal>Talk to it, go to lunch, answer from the couch.</h2>
-          <p class="sub" data-reveal>New in 0.5: lead your agents without sitting at the keyboard.</p>
-          <div class="news panel-group" data-reveal>
-            <article class="news-card news-voice">
-              <div class="news-copy">
-                <h3>Say it out loud.</h3>
-                <p>Hold <kbd>⌃</kbd><kbd>⌥</kbd><kbd>V</kbd> in any app and say what you want. The orchestrator gets to work, and you hear a short answer.</p>
-                <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>V</kbd> for Conversation mode and run Ktrl hands-free. Then you also hear it when an agent is done or asks you something.</p>
-                <ul class="news-facts">
-                  <li>It asks for your yes before it sends, deletes, publishes, buys, merges or pushes.</li>
-                  <li>It knows the names of your repos, also when they come out wrong.</li>
-                  <li>Your voice becomes text on your Mac. No sound leaves it.</li>
-                </ul>
-                <p class="news-note">Needs macOS 26. English only for now.</p>
-              </div>
-              <!-- The island at the notch: new.js plays a spoken request and the yes it asks for. -->
-              <div class="news-art voice-art" data-show="confirm" aria-hidden="true">
-                <div class="menubar"><b>Notes</b><span>File</span><span>Edit</span><time>10:24</time></div>
-                <i class="isl-ear"></i><i class="isl-ear isl-ear-r"></i>
-                <div class="isl">
-                  <span class="isl-icon">
-                    <svg class="isl-mic" viewBox="0 0 16 16"><path d="M8 2a2 2 0 0 1 2 2v3.5a2 2 0 0 1-4 0V4a2 2 0 0 1 2-2zM3.8 7.5a4.2 4.2 0 0 0 8.4 0M8 11.7V14" /></svg>
-                    <svg class="isl-mark" viewBox="0 0 20 14"><rect width="6" height="14" rx="1.5" /><rect x="8" y="5" width="5" height="4" rx="1.5" /><rect x="15" width="5" height="4" rx="1.5" /><rect x="15" y="10" width="5" height="4" rx="1.5" /></svg>
-                  </span>
-                  <span class="isl-sign">
-                    <span class="isl-level"><i></i><i></i><i></i><i></i><i></i></span>
-                    <span class="isl-dots"><i></i><i></i><i></i></span>
-                  </span>
-                  <div class="isl-view" data-view="ask"><p class="isl-text">push the login fix in shop</p></div>
-                  <div class="isl-view" data-view="confirm">
-                    <p class="isl-text">Push the login fix in shop to main?</p>
-                    <div class="isl-row"><span>Hold the key and say yes or no</span><b>No</b><b class="isl-yes">Yes</b></div>
-                  </div>
-                  <div class="isl-view" data-view="said"><p class="isl-text">Pushed. The login fix is on main.</p></div>
-                </div>
-                <div class="keys"><span class="key"><i>⌃</i>control</span><span class="key"><i>⌥</i>option</span><span class="key key-v">V</span></div>
-              </div>
-            </article>
-
-            <article class="news-card news-away">
-              <div class="news-copy">
-                <h3>Go to lunch. They keep going.</h3>
-                <p>Press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>A</kbd>, or tell the orchestrator “going to lunch”. Your agents carry on and park their questions, behind a cover with a tile per agent in the colour of its state. Back again? You see what finished and who waits for you.</p>
-              </div>
-              <div class="news-art away-art mock" data-scene="cover" aria-hidden="true">
-                <div class="away-behind"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="cover">
-                  <span class="cover-kind"><svg viewBox="0 0 16 16"><path d="M3 6.5h8v3.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7.5h1a1.6 1.6 0 0 1 0 3.2h-1.1M5.4 4.4V2.8M8.6 4.4V2.8" /></svg>Lunch</span>
-                  <p class="cover-until">Away until<b>13:00</b></p>
-                  <div class="cover-mark"><i class="stem"></i><i data-state="done"></i><i data-state="working"></i><i data-state="working"></i><i data-state="needs"></i><i data-state="done"></i></div>
-                  <p class="cover-counts"><span><i class="c-dot"></i><b class="js-cover-working">2</b> working</span><span class="js-cover-parked"><i class="c-dot parked"></i>1 question parked</span></p>
-                  <span class="cover-back">I’m back</span>
-                </div>
-                <div class="report">
-                  <p class="report-title">While you were away<small>12:04 – 12:58 · 54 min</small></p>
-                  <p class="report-head">Waiting for you</p>
-                  <p class="report-ask"><span><i class="c-dot needs"></i><b>login-rate-limit</b><em class="repo r-api">api</em></span>How many tries before a login is blocked?</p>
-                  <p class="report-head">Finished</p>
-                  <p class="report-row"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg><b>fix-flaky-checkout</b><em class="repo r-shop">shop</em></p>
-                  <p class="report-row"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg><b>dark-mode-toggle</b><em class="repo r-web">web</em></p>
-                </div>
-              </div>
-            </article>
-
-            <article class="news-card news-phone">
-              <div class="news-copy">
-                <h3>Answer from your phone.</h3>
-                <p>Switch it on in Settings → Phone and scan the code with your iPhone or Android phone. When an agent has a question while you’re away, you get a notification.</p>
-                <p class="news-note">Notifications reach you anywhere; answering works on your own <span class="nowrap">Wi-Fi</span>. A phone can only answer questions: approving commands stays at your Mac.</p>
-              </div>
-              <div class="news-art phone-art mock" data-scene="ask" aria-hidden="true">
-                <div class="phone">
-                  <div class="lock">
-                    <span class="lock-day">Wednesday</span>
-                    <b class="lock-time">12:41</b>
-                    <p class="push"><span class="push-icon"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg></span><span><b>login-rate-limit has a question</b>Open Ktrl to answer.</span><time>now</time></p>
-                  </div>
-                  <div class="app">
-                    <p class="app-brand"><svg class="mark" viewBox="0 0 64 44"><use href="#mark" /></svg>Ktrl</p>
-                    <p class="app-title js-app-title">1 question for you</p>
-                    <p class="app-sub">You are away until 13:00. Your agents keep working.</p>
-                    <div class="ask">
-                      <p class="ask-from"><i class="c-dot needs"></i><b>login-rate-limit</b><em class="repo r-api">api</em><time>2m</time></p>
-                      <div class="ask-fold ask-form"><div>
-                        <p class="ask-q">How many tries before a login is blocked?</p>
-                        <p class="ask-option" data-option="5"><i></i><span>5 tries<small>Safer, a few more resets</small></span></p>
-                        <p class="ask-option is-picked" data-option="10"><i></i><span>10 tries<small>Friendlier to typos</small></span></p>
-                        <span class="ask-go">Send answer</span>
-                      </div></div>
-                      <div class="ask-fold ask-sent"><div>
-                        <p><i><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></i><span><b>Sent</b>10 tries</span></p>
-                      </div></div>
-                    </div>
-                    <div class="app-tiles">
-                      <p><span><i class="c-dot"></i>Working</span><b>bump-deps</b><em class="repo r-api">api</em></p>
-                      <p class="is-done"><span><i class="c-dot done"></i>Done</span><b>dark-mode</b><em class="repo r-web">web</em></p>
-                      <p class="is-done"><span><i class="c-dot done"></i>Done</span><b>fix-checkout</b><em class="repo r-shop">shop</em></p>
-                      <p><span><i class="c-dot"></i>Working</span><b>new-footer</b><em class="repo r-web">web</em></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="news-card news-urgent">
-              <div class="news-copy">
-                <h3>Urgent gets the middle of the screen.</h3>
-                <p>When an agent asks you something, needs permission or has a plan to approve, a card comes up above every app. It stays until you open or close it, or the agent no longer waits. It never takes the keyboard, so you can finish your sentence.</p>
-              </div>
-              <div class="news-art urgent-art mock up" aria-hidden="true">
-                <div class="doc">
-                  <span class="lights"><i></i><i></i><i></i></span>
-                  <p><span class="doc-text">The new checkout is faster, so let’s switch everyone over</span><i class="doc-caret"></i></p>
-                </div>
-                <div class="urgent">
-                  <p class="urgent-head"><i><svg viewBox="0 0 16 16"><path d="M8 3.5V9M8 12h.01" /></svg></i>1 worker waiting</p>
-                  <p class="urgent-item"><span><em class="repo r-api">api</em><em class="urgent-chip">Plan approval</em></span><b>move-sessions-to-redis</b>The plan is ready: four steps, nobody gets signed out.</p>
-                  <p class="urgent-foot"><span>Close</span><span class="is-primary">Open</span></p>
-                </div>
-              </div>
-            </article>
-
-            <div class="news-card also">
-              <div class="also-head">
-                <h3>Also new</h3>
-                <a class="more" href="https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md">Full changelog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5" /></svg></a>
-              </div>
-              <ul>
-                <li><strong>Drop things on an agent</strong>Files, images and text land in its prompt. Nothing is sent until you press Enter.</li>
-                <li><strong>The Mac’s text keys</strong><span class="also-keys"><kbd>⌘⌫</kbd><kbd>⌥⌫</kbd><kbd>⌘← →</kbd><kbd>⌥← →</kbd></span> work at every agent’s prompt.</li>
-                <li><strong>A setup that picks up again</strong>It says what each macOS permission is for, and goes on where you were after a restart.</li>
-                <li><strong>Your voice, your keys</strong>Pick how Ktrl sounds and how fast it talks, and record your own keys in Settings → Voice.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="features-title">
-        <div class="wrap">
-          <h2 id="features-title" data-reveal>Built for long days of delegating.</h2>
-          <p class="sub" data-reveal>The parts that make handing work to agents feel calm.</p>
-          <div class="features panel-group" data-reveal>
-            <article class="feature">
-              <div>
-                <h3>A calmer look, and ⌘K.</h3>
-                <p>Modern is the new default: soft greys and floating panes. A sidebar groups your agents by state, and ⌘K starts one or jumps to it. The older looks are still in Settings.</p>
-              </div>
-              <div class="art art-look" aria-hidden="true"><i class="lk-side"></i><i class="lk-pane lk-a"></i><i class="lk-pane lk-b"></i><b>⌘K</b></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>Skills, picked and scanned.</h3>
-                <p>Browse 11 hand-picked skills and switch them on for the orchestrator and its agents. Skills you add are scanned for risky instructions first.</p>
-              </div>
-              <div class="art art-skills" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>You decide who does what.</h3>
-                <p>Routing tells the orchestrator which CLIs it may use and when, and which model each one runs.</p>
-              </div>
-              <div class="art art-route" aria-hidden="true"><span><em>Claude</em><u></u></span><span><em>Codex</em><u></u></span><span><em>Gemini</em><u></u></span></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>See where the tokens went.</h3>
-                <p>Daily tokens per CLI, your busiest hours, streaks and totals per repo. Share it as an image; your name, repos and plan stay off unless you tick them.</p>
-              </div>
-              <div class="art art-usage" aria-hidden="true"><i style="--i:0;--v:.4"></i><i style="--i:1;--v:.65"></i><i style="--i:2;--v:.5"></i><i style="--i:3;--v:.9"></i><i style="--i:4;--v:.7"></i><i style="--i:5;--v:1"></i></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>It remembers the whole conversation.</h3>
-                <p>The orchestrator picks up where it left off after a restart. With long context, old turns fold into summaries instead of being forgotten.</p>
-              </div>
-              <div class="art art-memory" aria-hidden="true"><i></i><i></i><i></i><i></i><b>summary</b></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>Afterhours: close the lid.</h3>
-                <p>Agents keep working with the lid closed. Ktrl stops on your rules, and pauses agents if the Mac runs hot.</p>
-              </div>
-              <div class="art art-moon" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="moon" d="M78 14a18 18 0 1 0 18 25 15 15 0 0 1-18-25Z" /><rect class="lid" x="22" y="56" width="76" height="6" rx="3" /><circle class="led" cx="60" cy="68" r="2.5" /></svg></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>Alerts that get through Focus.</h3>
-                <p>When an agent is done, a card shows up in the corner, above every app, even in a Focus mode. Several at once wait in line.</p>
-              </div>
-              <div class="art art-alert" aria-hidden="true"><span class="a1"><i></i>api is done</span><span class="a2"><i></i>shop is done</span></div>
-            </article>
-            <article class="feature">
-              <div>
-                <h3>Updates itself, politely.</h3>
-                <p>Signed updates install in the background. Ktrl restarts only when you say so, or once your agents are done.</p>
-              </div>
-              <div class="art art-update" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="24" /><circle class="ring" cx="32" cy="32" r="24" /><path class="check" d="M23 32.5l6 6 12-13" /></svg></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="agents" aria-labelledby="agents-title">
-        <div class="wrap">
-          <h2 id="agents-title" data-reveal>Works with the agents you already have.</h2>
-          <p class="sub" data-reveal>Ktrl runs the coding CLIs you’re signed in to, and mixes them. What it can show you depends on what each one shares.</p>
-          <div class="panel-group agents" data-reveal>
-            <div class="agents-scroll" tabindex="0" role="region" aria-labelledby="agents-title">
-              <table class="agent-table">
-                <caption class="sr-only">What Ktrl can see and do with each coding agent</caption>
-                <thead>
-                  <tr><th scope="col"><span class="sr-only">What Ktrl does</span></th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Copilot CLI</th><th scope="col">OpenCode</th><th scope="col">Gemini CLI</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Runs as orchestrator or agent<small>Pick one for each, or mix them</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Live status on its tile<small>Working, needs you, done</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">What it did, in a line<small>When it finishes or asks</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>after Connect*</small></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Picks up after a restart<small>Resumes the same conversation</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">How much of your plan is left<small>So work goes where there’s room</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>with gh signed in</small></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span><small>no plan meter</small></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span><small>not shared</small></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Tokens per model and day<small>With API prices for known models</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span><small>and premium requests</small></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Long context<small>For the orchestrator</small></th>
-                    <td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg><span class="sr-only">Yes</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="agents-note">* Gemini CLI loads Ktrl’s hooks only from an extension. Ktrl links it once, when you click Connect in the setup or Settings.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="stats-title">
-        <div class="wrap">
-          <h2 id="stats-title" data-reveal>Shipped in the open.</h2>
-          <p class="sub" data-reveal>
-            Every release is signed and notarized by Apple, and lives on GitHub.
-            <a class="more" href="https://github.com/stijnswapped/ktrl/releases">All releases<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5" /></svg></a>
-          </p>
-          <div class="stats panel-group" data-reveal>
-            <a class="stat-big" href="https://github.com/stijnswapped/ktrl/releases">
-              <span class="stat-num js-downloads">–</span>
-              <span class="stat-label">downloads <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" /></svg></span>
-              <span class="sample-badge" hidden>sample data</span>
-              <svg class="chart" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="var(--accent)" stop-opacity=".26" />
-                    <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <path class="chart-area" d="" />
-                <path class="chart-line" d="" />
-              </svg>
-              <span class="chart-empty" hidden>The first release is on its way.</span>
-              <span class="chart-ticks"></span>
-            </a>
-            <div class="stat-side">
-              <a class="stat-card js-latest-link" href="https://github.com/stijnswapped/ktrl/releases/latest">
-                <span class="k">Latest release</span>
-                <span class="v js-latest">–</span>
-                <span class="when js-latest-when" hidden></span>
-                <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5" /></svg>
-              </a>
-              <div class="stat-card">
-                <span class="v js-release-count">–</span>
-                <span class="k">releases so far. Ktrl installs each one by itself.</span>
-              </div>
-              <a class="stat-card" href="https://github.com/stijnswapped/ktrl/issues/new/choose">
-                <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" /><path d="M10 6.2v4.6M10 13.6v.1" /></svg>
-                <span class="stack"><strong>Report a problem</strong><span class="k">Found a bug or missing something? Open an issue.</span></span>
-                <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" /></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="faq" aria-labelledby="faq-title">
-        <div class="wrap">
-          <h2 id="faq-title" data-reveal>FAQ</h2>
-          <div class="faq panel-group" data-reveal>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">What do I need to run Ktrl?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>A Mac with macOS 12 or later (Apple Silicon or Intel) and an AI coding agent you can sign in to, with a subscription or an API key. The first-run setup finds the ones on your Mac, and installs one and signs you in if you have none yet. Long context also needs Node.js 20 or newer, and Voice needs macOS 26.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Which AI coding agents does it work with?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up. Routing tells it which ones it may use, and when.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Is Ktrl free?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Yes. The agents run on your own plans or API keys, so their usage counts there, the same as running them yourself.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">How many agents can run at once?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Eight by default, up to sixteen in Settings → Agents. Each agent is its own process, which usually takes 200–400 MB of memory, so your Mac sets the real limit.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Do agents touch my main checkout?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>The orchestrator decides per task. Bigger work gets its own git worktree on a <code>ktrl/</code> branch; small changes can run in place. Branches stay in your repo until you merge or delete them.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">What happens when an agent needs me?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Its tile turns amber and grows so you can answer right there. If you're in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you're away, a phone you paired gets a notification when an agent has a question.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">What do I need to talk to Ktrl?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can't use it. It's open only while you hold the key or Conversation mode is on, and the island at the notch shows it.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">What can my phone do?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>See your agents, read the last lines of their terminals, and answer their questions. It can't approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">What does the orchestrator remember?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Its conversation survives restarts, and it remembers your repos and their nicknames. With long context on, built on <a href="https://github.com/ranxianglei/billion-context">billion-context</a>, old turns fold into summaries instead of being compacted away. Start fresh any time with New conversation.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Can agents keep working with the lid closed?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Yes, with Afterhours. It needs a one-time admin setup, stops when the work is done or your battery or time limit is reached, and pauses agents while the Mac is hot with the lid closed.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">How do updates work?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Ktrl checks GitHub for new releases (every hour by default) and installs them in the background. It only accepts updates signed with Ktrl's own key, and never restarts while an agent is working.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Where does my data go?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple's or Google's push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there's a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">How do I uninstall it?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Settings → About → Uninstall. It keeps your settings for a later install; the menu next to the button also deletes all of Ktrl's data, worktrees included.</p></div></div>
-            </div>
-            <div class="qa">
-              <h3><button type="button" aria-expanded="false">Does it work on Windows or Linux?<span class="pm" aria-hidden="true"></span></button></h3>
-              <div class="answer"><div><p>Not yet. Ktrl is macOS only for now.</p></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="wrap">
-        <div class="foot-top">
-          <div class="foot-brand">
-            <a class="brand" href="#top" aria-label="Ktrl home">
-              <svg class="mark" viewBox="0 0 64 44" aria-hidden="true"><use href="#mark" /></svg>
-              <span class="wordmark">ktrl</span>
-            </a>
-            <p>One window, full control.<br />An orchestrator for your<br />AI coding agents, on your Mac.</p>
-            <div class="split">
-              <a class="btn btn-ghost js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">
-                <svg class="apple" viewBox="0 0 16 19" aria-hidden="true"><path d="M13.3 10.1c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C3.8 4.9 2.4 5.8 1.6 7.2c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.2-.9-2.2-3.7ZM11.1 3.3c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3Z" /></svg>
-                Download
-              </a>
-              <button class="btn btn-ghost split-more" type="button" aria-label="More downloads" aria-haspopup="menu" aria-expanded="false">
-                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
-              </button>
-              <div class="split-menu" role="menu" hidden>
-                <a role="menuitem" class="js-latest-link" href="https://github.com/stijnswapped/ktrl/releases/latest">What's new in the latest release</a>
-                <a role="menuitem" href="https://github.com/stijnswapped/ktrl/releases">All releases</a>
-              </div>
-            </div>
-          </div>
-          <nav class="foot-cols" aria-label="Footer">
-            <div>
-              <h4>Product</h4>
-              <a href="#how">How it works</a>
-              <a href="#new">What’s new</a>
-              <a href="#demo">See it work</a>
-              <a href="#faq">FAQ</a>
-              <a class="js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">Download</a>
-            </div>
-            <div>
-              <h4>Releases</h4>
-              <a class="js-latest-link" href="https://github.com/stijnswapped/ktrl/releases/latest">Latest release</a>
-              <a href="https://github.com/stijnswapped/ktrl/releases">All releases</a>
-              <a href="https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md">Changelog</a>
-              <a href="https://github.com/stijnswapped/ktrl/issues/new/choose">Report a problem</a>
-            </div>
-          </nav>
-        </div>
-        <div class="foot-bottom">
-          <span class="made">Made with <span class="heart" aria-label="love">&lt;3</span> by Stijn @ <a href="https://swapped.nl">Swapped</a></span>
-          <span class="legal">© 2026 Ktrl. Claude and other product names are trademarks of their owners; Ktrl is an independent project.</span>
-        </div>
-      </div>
-    </footer>
-
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="mark" viewBox="0 0 64 44">
         <rect class="m-orch" x="0" y="0" width="20" height="44" rx="4" />
@@ -802,6 +225,887 @@
         <rect class="m-done" x="44" y="0" width="20" height="12" rx="3.5" />
         <rect class="m-needs" x="44" y="32" width="20" height="12" rx="3.5" />
       </symbol>
+      <!-- line icons from the app (ui/src/lib/icons.ts) -->
+      <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2.5 2.5H7V7H2.5zM9 2.5h4.5V7H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z" /></symbol>
+      <symbol id="i-skills" viewBox="0 0 16 16"><path d="M3 4.5l5-2.3 5 2.3-5 2.3zM3 8l5 2.3L13 8M3 11.3l5 2.3 5-2.3" /></symbol>
+      <symbol id="i-usage" viewBox="0 0 16 16"><path d="M3 13V9.5M6.4 13V6M9.7 13V8M13 13V3.5" /></symbol>
+      <symbol id="i-away" viewBox="0 0 16 16"><path d="M3 6.5h8v3.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7.5h1a1.6 1.6 0 0 1 0 3.2h-1.1M5.4 4.4V2.8M8.6 4.4V2.8" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 16 16"><path d="M12.5 9.6A5 5 0 0 1 6.4 3.5a5 5 0 1 0 6.1 6.1z" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2 5h6M11 5h3M2 11h3M8 11h6M11 5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM8 11a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" /></symbol>
+      <symbol id="i-mic" viewBox="0 0 16 16"><path d="M8 2a2 2 0 0 1 2 2v3.5a2 2 0 0 1-4 0V4a2 2 0 0 1 2-2zM3.8 7.5a4.2 4.2 0 0 0 8.4 0M8 11.7V14" /></symbol>
+      <symbol id="i-bang" viewBox="0 0 16 16"><path d="M8 3.5V9M8 12h.01" /></symbol>
+      <symbol id="i-heat" viewBox="0 0 16 16"><path d="M6.5 9.4V3.8a1.5 1.5 0 0 1 3 0v5.6a2.7 2.7 0 1 1-3 0zM8 7v4" /></symbol>
+      <symbol id="i-battery" viewBox="0 0 16 16"><path d="M2.5 5.5h9v5h-9zM13.5 7v2" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM8 5v3.2l2 1.3" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 5.5h11M2.5 10.5h11" /></symbol>
+      <symbol id="i-apple" viewBox="0 0 16 19"><path d="M13.3 10.1c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C3.8 4.9 2.4 5.8 1.6 7.2c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.2-.9-2.2-3.7ZM11.1 3.3c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3Z" /></symbol>
     </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <span id="top"></span>
+
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Ktrl, to the top">
+          <svg class="mark" viewBox="0 0 64 44" aria-hidden="true">
+            <rect class="m-orch" x="0" y="0" width="20" height="44" rx="4" />
+            <rect class="m-idle" x="24" y="0" width="16" height="12" rx="3.5" />
+            <rect class="m-idle" x="24" y="32" width="16" height="12" rx="3.5" />
+            <rect class="m-idle" x="48" y="16" width="16" height="12" rx="3.5" />
+            <rect class="m-working" x="24" y="16" width="20" height="12" rx="3.5" />
+            <rect class="m-done" x="44" y="0" width="20" height="12" rx="3.5" />
+            <rect class="m-needs" x="44" y="32" width="20" height="12" rx="3.5" />
+          </svg>
+          <span class="wordmark">ktrl</span>
+        </a>
+        <nav class="bar-links" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#agents">Agents</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#new">What’s new</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="bar-btn bar-k needs-js js-palette" type="button" aria-label="Search this page, ⌘K"><kbd>⌘K</kbd></button>
+        <button class="bar-btn theme-toggle needs-js" type="button" aria-label="Switch to dark mode">
+          <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        </button>
+        <details class="menu">
+          <summary class="bar-btn" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></summary>
+          <nav class="menu-list" aria-label="Menu">
+            <a href="#how">How it works</a>
+            <a href="#agents">Agents</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#new">What’s new</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </details>
+        <a class="btn btn-main btn-bar js-download" data-short href="https://github.com/stijnswapped/ktrl/releases/latest"><span class="js-label">Download</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-top">
+          <div class="wrap hero-head">
+            <div class="hero-copy">
+              <h1 id="hero-title">Talk to one agent. <span>It runs the rest.</span></h1>
+              <p class="lede">
+                A free Mac app that runs Claude Code, Codex and other coding agents side by side, and shows you who needs
+                you.
+              </p>
+              <div class="actions">
+                <a class="btn btn-main js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">
+                  <svg class="apple" aria-hidden="true"><use href="#i-apple" /></svg>
+                  <span class="js-label">Download for Mac</span>
+                </a>
+                <a class="btn btn-ink" href="#how">See how it works</a>
+              </div>
+            </div>
+            <div class="art art-mark" data-art="mark" aria-hidden="true"><pre data-cols="96" data-rows="44" style="--cols: 96">  .od88888888888888888888bo.          <i class="i">.::::::::::::::::::.</i>          <i class="d">.od88888888888888888888bo.</i>
+ d88888888888888888888888888b        <i class="i">.::::::::::::::::::::.</i>        <i class="d">d88888888888888888888888888b</i>
+d8888888888888888888888888888b      <i class="i">.::::::::::::::::::::::.</i>      <i class="d">d8888888888888888888888888888b</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="d">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">.::::::::::::::::::::::.</i>      <i class="d">Y8888888888888888888888888888P</i>
+888888888888888888888888888888       <i class="i">.::::::::::::::::::::.</i>        <i class="d">Y88888888888888888888888888P</i>
+888888888888888888888888888888        <i class="i">.::::::::::::::::::.</i>          <i class="d">'Y8888888888888888888888P'</i>
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888        <i class="w">.od88888888888888888888bo.</i>          <i class="i">.::::::::::::::::::.</i>
+888888888888888888888888888888       <i class="w">d88888888888888888888888888b</i>        <i class="i">.::::::::::::::::::::.</i>
+888888888888888888888888888888      <i class="w">d8888888888888888888888888888b</i>      <i class="i">.::::::::::::::::::::::.</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">888888888888888888888888888888</i>      <i class="i">::::::::::::::::::::::::</i>
+888888888888888888888888888888      <i class="w">Y8888888888888888888888888888P</i>      <i class="i">.::::::::::::::::::::::.</i>
+888888888888888888888888888888       <i class="w">Y88888888888888888888888888P</i>        <i class="i">.::::::::::::::::::::.</i>
+888888888888888888888888888888        <i class="w">'Y8888888888888888888888P'</i>          <i class="i">.::::::::::::::::::.</i>
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888
+888888888888888888888888888888        <i class="i">.::::::::::::::::::.</i>          <i class="n">.od88888888888888888888bo.</i>
+888888888888888888888888888888       <i class="i">.::::::::::::::::::::.</i>        <i class="n">d88888888888888888888888888b</i>
+888888888888888888888888888888      <i class="i">.::::::::::::::::::::::.</i>      <i class="n">d8888888888888888888888888888b</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+888888888888888888888888888888      <i class="i">::::::::::::::::::::::::</i>      <i class="n">888888888888888888888888888888</i>
+Y8888888888888888888888888888P      <i class="i">.::::::::::::::::::::::.</i>      <i class="n">Y8888888888888888888888888888P</i>
+ Y88888888888888888888888888P        <i class="i">.::::::::::::::::::::.</i>        <i class="n">Y88888888888888888888888888P</i>
+  'Y8888888888888888888888P'          <i class="i">.::::::::::::::::::.</i>          <i class="n">'Y8888888888888888888888P'</i></pre></div>
+          </div>
+        </div>
+
+        <!-- Ktrl, drawn. The first agent waits for an answer; js/hero.js plays on from there. -->
+        <div class="wrap hero-app" id="try">
+          <p class="hint"><i class="dot needs"></i><span class="js-hint needs-js">Try it: the amber tile is waiting for you. Pick an answer.</span><noscript>The amber tile is waiting for an answer.</noscript></p>
+          <div class="win hero-win" role="group" aria-label="A working sketch of Ktrl">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="rail" aria-hidden="true">
+              <span><svg class="mark"><use href="#mark" /></svg></span>
+              <span><svg class="icon"><use href="#i-plus" /></svg></span>
+              <span class="on"><svg class="icon"><use href="#i-grid" /></svg></span>
+              <span><svg class="icon"><use href="#i-skills" /></svg></span>
+              <span><svg class="icon"><use href="#i-usage" /></svg></span>
+              <span><svg class="icon"><use href="#i-away" /></svg></span>
+              <span><svg class="icon"><use href="#i-moon" /></svg></span>
+              <span><svg class="icon"><use href="#i-sliders" /></svg></span>
+            </div>
+            <div class="panel" aria-hidden="true">
+              <p class="wordmark">ktrl</p>
+              <p class="p-btn"><span>Command</span><span>⌘K</span></p>
+              <p class="p-btn new"><span>New agent</span><span>⌘N</span></p>
+              <p class="p-sec">Agents</p>
+              <div class="p-group" data-group="needs"><p><span>Needs you</span><span class="n">1</span></p><div class="p-row" data-row="shop"><i class="dot"></i><span>Flaky checkout test</span><small>claude</small></div></div>
+              <div class="p-group" data-group="working"><p><span>Working</span><span class="n">2</span></p><div class="p-row" data-row="login"><i class="dot"></i><span>Login rate limit</span><small>claude</small></div><div class="p-row" data-row="web"><i class="dot"></i><span>Dark mode</span><small>claude</small></div></div>
+              <div class="p-group" data-group="done"><p><span>Done</span><span class="n">1</span></p><div class="p-row" data-row="deps"><i class="dot"></i><span>Bump dependencies</span><small>codex</small></div></div>
+            </div>
+
+            <div class="pane orch" data-state="ready">
+              <header><i class="dot done"></i><span class="title">Orchestrator</span><span class="chip done">Ready</span></header>
+              <div class="term js-orch">
+                <p class="t-you">fix the flaky checkout test in shop, limit login tries and bump deps in api, and give web a dark mode</p>
+                <p class="t-say">Four tasks in three repos. I’ll start an agent for each.</p>
+                <p class="t-out">shop: own worktree<br />api: own worktree, and one in place<br />web: own worktree</p>
+                <p class="t-say">Bump dependencies is done: 14 updated, tests pass. Two major versions are left for you to decide.</p>
+              </div>
+              <div class="composer">
+                <span class="js-typed">Ask for something</span>
+                <button class="js-send" type="button" hidden></button>
+              </div>
+            </div>
+
+            <div class="tiles hero-tiles" style="grid-template-rows: 64fr 36fr">
+              <article class="tile" data-agent="shop" data-state="needs" style="--span: 60; order: 1">
+                <header><i class="dot"></i><span class="repo r-shop">shop</span><span class="title">Flaky checkout test</span><span class="chip">Needs you</span></header>
+                <p class="banner"><b>Permission</b><span>Bash: pnpm test checkout --repeat 50</span></p>
+                <div class="term">
+                  <p class="t-say">The test fails when the cart empties before the total is read. I changed the order.</p>
+                  <div class="ask">
+                    <p>Bash command</p>
+                    <p>pnpm test checkout --repeat 50</p>
+                    <p>Do you want to proceed?</p>
+                    <button type="button" data-answer="yes">1. Yes</button>
+                    <button type="button" data-answer="always">2. Yes, and don’t ask again for pnpm test</button>
+                    <button type="button" data-answer="no">3. No, tell Claude what to do differently</button>
+                  </div>
+                </div>
+                <p class="gist">May it run a test 50 times?</p>
+                <footer><span>ktrl/flaky-checkout-test</span><span>opus 5.5</span></footer>
+              </article>
+              <article class="tile" data-agent="login" data-state="working" style="--span: 20; order: 2">
+                <header><i class="dot"></i><span class="repo r-api">api</span><span class="title">Login rate limit</span><span class="chip">Working</span></header>
+                <p class="banner"></p>
+                <div class="term"><p class="t-run">Read(src/auth/login.ts)</p><p class="t-say">There is no limit yet. I’ll count tries per account.</p></div>
+                <p class="gist">There is no limit yet. I’ll count tries per account.</p>
+                <footer><span>ktrl/login-rate-limit</span><span>opus 5.5</span></footer>
+              </article>
+              <article class="tile" data-agent="web" data-state="working" style="--span: 20; order: 3">
+                <header><i class="dot"></i><span class="repo r-web">web</span><span class="title">Dark mode</span><span class="chip">Working</span></header>
+                <p class="banner"></p>
+                <div class="term"><p class="t-run">Update(src/theme.css)</p><p class="t-say">Moving the last colours to variables.</p></div>
+                <p class="gist">Moving the last colours to variables.</p>
+                <footer><span>ktrl/dark-mode</span><span>sonnet 5.5</span></footer>
+              </article>
+              <article class="tile" data-agent="deps" data-state="done" style="--span: 20; order: 4">
+                <header><i class="dot"></i><span class="repo r-api">api</span><span class="title">Bump depen&shy;dencies</span><span class="chip">Done</span></header>
+                <p class="banner"><b>Done</b><span>14 updated, tests pass</span></p>
+                <div class="term"><p class="t-run">Ran pnpm outdated</p><p class="t-out">16 behind, 2 of them major</p><p class="t-run">Ran pnpm test</p><p class="t-out">214 passed</p></div>
+                <p class="gist">Two major versions are left for you to decide.</p>
+                <footer><span>main</span><span>gpt-5.5</span></footer>
+              </article>
+              <p class="tiles-empty" hidden>No agents yet. Ask the orchestrator for something.</p>
+            </div>
+          </div>
+          <p class="sr-only js-live" role="status"></p>
+          <p class="runs-on"><span>Works with</span> <b>Claude Code</b> <b>Codex</b> <b>Copilot CLI</b> <b>OpenCode</b> <b>Gemini CLI</b></p>
+        </div>
+      </section>
+
+      <section class="story wrap" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">From one message to done.</h2>
+        <div class="story-grid">
+          <ol class="steps">
+            <li><h3>You say what you want</h3><p>In your own words, to one agent: the orchestrator. Three things at once is fine.</p></li>
+            <li><h3>It starts an agent for each task</h3><p>Each in the right repo, in its own tile with a live terminal. <span class="of-blue">Blue</span> means it’s working.</p></li>
+            <li><h3>One of them has a question</h3><p>Its tile turns <span class="of-amber">amber</span>. You answer, and it goes on. The others never stopped.</p></li>
+            <li><h3>Everything is done</h3><p><span class="of-green">Green</span> means finished. Have a look, say “ship it”, and only then it’s merged and pushed.</p></li>
+          </ol>
+          <div class="art story-art" data-art="story" aria-hidden="true"><pre data-cols="46" data-rows="26" style="--cols: 46"><i class="t">&gt;</i> <i class="t">fix</i> <i class="t">the</i> <i class="t">flaky</i> <i class="t">test</i> <i class="t">in</i> <i class="t">shop,</i> <i class="t">limit</i> <i class="t">log-in</i>
+  <i class="t">tries</i> <i class="t">in</i> <i class="t">api,</i> <i class="t">and</i> <i class="t">give</i> <i class="t">web</i> <i class="t">a</i> <i class="t">dark</i> <i class="t">mode</i>
+                      |
+                      |
++---------------------+----------------------+
+| <i class="t">orchestrator</i>                               |
+| three tasks, three repos, three agents     |
++-----+---------------+---------------+------+
+      |               |               |
+      |               |               |
+<i class="n">+-----+------+</i>  <i class="w">+-----+------+</i>  <i class="d">+-----+------+</i>
+<i class="n">|</i> <i class="t">shop</i>       <i class="n">|</i>  <i class="w">|</i> <i class="t">api</i>        <i class="w">|</i>  <i class="d">|</i> <i class="t">web</i>        <i class="d">|</i>
+<i class="n">|</i> flaky test <i class="n">|</i>  <i class="w">|</i> max logins <i class="w">|</i>  <i class="d">|</i> dark mode  <i class="d">|</i>
+<i class="n">|</i> <i class="t">run</i> <i class="t">50x?</i>   <i class="n">|</i>  <i class="w">|</i>            <i class="w">|</i>  <i class="d">|</i>            <i class="d">|</i>
+<i class="n">|</i> <i class="n">######....</i> <i class="n">|</i>  <i class="w">|</i> <i class="w">######....</i> <i class="w">|</i>  <i class="d">|</i> <i class="d">##########</i> <i class="d">|</i>
+<i class="n">|</i> <i class="n">needs</i> <i class="n">you</i>  <i class="n">|</i>  <i class="w">|</i> <i class="w">working</i>    <i class="w">|</i>  <i class="d">|</i> <i class="d">done</i>       <i class="d">|</i>
+<i class="n">+-----+------+</i>  <i class="w">+-----+------+</i>  <i class="d">+-----+------+</i>
+
+
+
+
+
+
+
+
+</pre></div>
+        </div>
+      </section>
+
+      <section class="slab slab-working" id="working" data-lit="working" aria-labelledby="working-title">
+        <div class="slab-in">
+          <div class="slab-head">
+            <h2 id="working-title"><span class="of-blue">Blue</span> is working.</h2>
+            <div>
+              <p class="lede">Agents work at the same time without getting in each other’s way. For bigger work, or when a repo already has an agent, the orchestrator makes a git worktree: a separate copy of the repo with its own branch. Small things run in place.</p>
+              <p class="lede">Eight at once to start with, sixteen if you like.</p>
+            </div>
+          </div>
+          <div class="bed">
+          <div class="side needs-js">
+            <div class="count" role="group" aria-label="How many agents">
+              <span>Agents</span>
+              <button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="true">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button>
+            </div>
+            <p class="side-hint">Click a tile to make it large, and again to put it back.</p>
+          </div>
+          <div class="tiles side-tiles" style="grid-template-rows: 1fr 1fr">
+            <article class="tile" data-state="working" style="--span: 30">
+              <header><i class="dot"></i><span class="repo r-shop">shop</span><button class="title" type="button" aria-pressed="false">Checkout retries</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Search(“retry”, src/checkout)</p><p class="t-out">6 lines in 2 files</p><p class="t-say">A failed payment is tried again without a pause. I’ll add one.</p><p class="t-run">Update(src/checkout/pay.ts)</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/checkout-retries</p>
+              <footer><span>ktrl/checkout-retries</span><span>opus 5.5</span></footer>
+            </article>
+            <article class="tile" data-state="working" style="--span: 30">
+              <header><i class="dot"></i><span class="repo r-api">api</span><button class="title" type="button" aria-pressed="false">Move sessions to Redis</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Ran docker compose up redis</p><p class="t-out">redis is ready</p><p class="t-say">Sessions are written to both stores now, so nobody is signed out.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/move-sessions-to-redis</p>
+              <footer><span>ktrl/move-sessions-to-redis</span><span>gpt-5.5</span></footer>
+            </article>
+            <article class="tile" data-state="working" style="--span: 30">
+              <header><i class="dot"></i><span class="repo r-web">web</span><button class="title" type="button" aria-pressed="false">New footer</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Read(src/Footer.svelte)</p><p class="t-out">88 lines</p><p class="t-say">I’ll check it in Chrome at three widths.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">~/code/web</p>
+              <footer><span>main, in place</span><span>sonnet 5.5</span></footer>
+            </article>
+            <article class="tile" data-state="working" style="--span: 30">
+              <header><i class="dot"></i><span class="repo r-app">app</span><button class="title" type="button" aria-pressed="false">Why is startup slow?</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Ran a profile of a cold start</p><p class="t-out">1.9 s, of which 1.1 s in one request</p><p class="t-say">The app waits for the settings before it draws anything.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">~/code/app</p>
+              <footer><span>main, in place</span><span>gemini</span></footer>
+            </article>
+            <article class="tile" data-state="working" hidden>
+              <header><i class="dot"></i><span class="repo r-shop">shop</span><button class="title" type="button" aria-pressed="false">Gift note at checkout</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Update(src/checkout/Form.tsx)</p><p class="t-say">The note is saved with the order. Now the test.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/gift-note</p>
+              <footer><span>ktrl/gift-note</span><span>opus 5.5</span></footer>
+            </article>
+            <article class="tile" data-state="working" hidden>
+              <header><i class="dot"></i><span class="repo r-api">api</span><button class="title" type="button" aria-pressed="false">Docs for webhooks</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Read(src/webhooks)</p><p class="t-say">Writing an example for each event.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/docs-for-webhooks</p>
+              <footer><span>ktrl/docs-for-webhooks</span><span>opencode</span></footer>
+            </article>
+            <article class="tile" data-state="working" hidden>
+              <header><i class="dot"></i><span class="repo r-web">web</span><button class="title" type="button" aria-pressed="false">Review open pull request</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">gh pr diff 212</p><p class="t-say">Two things to change, the rest looks good.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/review-pull-request</p>
+              <footer><span>ktrl/review-pull-request</span><span>copilot</span></footer>
+            </article>
+            <article class="tile" data-state="working" hidden>
+              <header><i class="dot"></i><span class="repo r-app">app</span><button class="title" type="button" aria-pressed="false">Dutch translation</button><span class="chip">Working</span></header>
+              <div class="term"><p class="t-run">Update(locales/nl.json)</p><p class="t-say">112 of 340 lines done.</p><p class="t-prompt">&nbsp;</p><p class="t-mode">auto mode on</p></div>
+              <p class="gist">ktrl/dutch-translation</p>
+              <footer><span>ktrl/dutch-translation</span><span>sonnet 5.5</span></footer>
+            </article>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slab slab-needs" id="needs" data-lit="needs" aria-labelledby="needs-title">
+        <div class="slab-in needs-grid">
+          <div class="needs-copy">
+            <h2 id="needs-title"><span class="of-amber">Amber</span> needs you.</h2>
+            <p class="lede">An agent stops when it needs permission, has a question or wants its plan approved. Ktrl brings that to where you are.</p>
+            <div class="places js-places">
+              <button type="button" id="place-ktrl" aria-controls="scene-ktrl"><b>You’re in Ktrl</b><span>The tile grows and gets the keyboard, so your next key answers it. <kbd>⌘J</kbd> goes to the next one that waits.</span></button>
+              <button type="button" id="place-other" aria-controls="scene-other"><b>You’re in another app</b><span>A card comes up above everything, even in a Focus mode. It never takes the keyboard, so you can finish your sentence.</span></button>
+              <button type="button" id="place-lunch" aria-controls="scene-lunch"><b>You’re at lunch</b><span>Press <kbd>⌘⇧A</kbd> and agents go on, parking their questions. Your phone gets them. It can answer questions on your own Wi-Fi, but never approve a command.</span></button>
+              <button type="button" id="place-voice" aria-controls="scene-voice"><b>You’d rather talk</b><span>Hold <kbd>⌃⌥V</kbd> in any app and say it. Ktrl answers out loud, and asks for your yes before it pushes, deletes or sends. Needs macOS 26, English only for now.</span></button>
+            </div>
+          </div>
+
+          <div class="stage sketch">
+            <div class="scene on" id="scene-ktrl">
+              <article class="tile" data-state="needs">
+                <header><i class="dot"></i><span class="repo r-api">api</span><span class="title">Login rate limit</span><span class="chip">Needs you</span></header>
+                <p class="banner"><b>Question</b><span>How many tries before a login is blocked?</span></p>
+                <div class="term">
+                  <p class="t-you">limit how often someone can try to log in</p>
+                  <p class="t-run">Read(src/auth/login.ts)</p>
+                  <p class="t-out">142 lines</p>
+                  <p class="t-run">Search(“attempt”, src/auth)</p>
+                  <p class="t-out">nothing found</p>
+                  <p class="t-say">There is no limit yet. I’ll count tries per account, not per address, so people on one office network don’t block each other.</p>
+                  <div class="ask">
+                    <p>How many tries before a login is blocked?</p>
+                    <button type="button" data-tries="5">1. 5 tries: safer, a few more resets</button>
+                    <button type="button" data-tries="10">2. 10 tries: friendlier to typos</button>
+                  </div>
+                </div>
+                <footer><span>ktrl/login-rate-limit</span><span>opus 5.5</span></footer>
+              </article>
+              <div class="tile small" data-state="working"><header><i class="dot"></i><span class="repo r-web">web</span><span class="title">New footer</span></header><p class="gist">~/code/web</p></div>
+              <div class="tile small" data-state="done"><header><i class="dot"></i><span class="repo r-shop">shop</span><span class="title">Checkout retries</span></header><p class="gist">Done: waits before it tries again</p></div>
+            </div>
+
+            <div class="scene" id="scene-other">
+              <div class="doc">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <p><b>Notes for Friday</b></p>
+                <p>The new checkout is faster, so let’s switch everyone over<i class="caret"></i></p>
+              </div>
+              <div class="urgent" role="group" aria-label="The card Ktrl shows">
+                <p class="u-head"><i><svg class="icon" aria-hidden="true"><use href="#i-bang" /></svg></i>1 worker waiting</p>
+                <div class="u-item">
+                  <p><span class="u-repo">api</span><span class="chip needs">Question</span></p>
+                  <b>Login rate limit</b>
+                  <p>How many tries before a login is blocked?</p>
+                </div>
+                <p class="u-foot"><button type="button" class="a-btn js-u-close">Close</button><button type="button" class="a-btn ink js-u-open">Open</button></p>
+              </div>
+              <button type="button" class="a-btn js-u-again" hidden>Show the card again</button>
+            </div>
+
+            <div class="scene" id="scene-lunch">
+              <div class="cover">
+                <p class="c-kind"><svg class="icon" aria-hidden="true"><use href="#i-away" /></svg>Lunch</p>
+                <p class="c-until">Away until <b>13:00</b></p>
+                <div class="c-mark" aria-hidden="true"><i></i><i class="done"></i><i class="working"></i><i class="working"></i><i class="needs js-c-tile"></i></div>
+                <p class="c-counts"><span><i class="dot working"></i><span class="js-c-working">2 working</span></span><span class="js-c-parked"><i class="dot needs"></i>1 question parked</span></p>
+              </div>
+              <div class="phone">
+                <div class="ph-lock">
+                  <span>Wednesday</span><b>12:41</b>
+                  <button type="button" class="push js-push"><svg class="mark" aria-hidden="true"><use href="#mark" /></svg><span><b>Login rate limit has a question</b>Open Ktrl to answer.</span></button>
+                </div>
+                <div class="ph-app" hidden>
+                  <p class="ph-title js-ph-title">1 question for you</p>
+                  <div class="ph-card js-ph-card">
+                    <p><i class="dot needs"></i><b>Login rate limit</b></p>
+                    <p>How many tries before a login is blocked?</p>
+                    <button type="button" data-tries="5">5 tries<small>Safer, a few more resets</small></button>
+                    <button type="button" data-tries="10">10 tries<small>Friendlier to typos</small></button>
+                  </div>
+                  <p class="ph-card js-ph-sent" hidden><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span><b>Sent</b> <span class="js-ph-answer"></span></span></p>
+                  <p class="ph-row"><i class="dot working"></i>New footer</p>
+                  <p class="ph-row"><i class="dot working"></i>Move sessions to Redis</p>
+                  <p class="ph-row"><i class="dot done"></i>Checkout retries</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene" id="scene-voice">
+              <div class="island" data-show="ask">
+                <span class="notch" aria-hidden="true"><svg class="icon"><use href="#i-mic" /></svg><i class="level"><i></i><i></i><i></i><i></i></i></span>
+                <p class="is-text js-is-text">push the login fix in shop</p>
+                <div class="is-row js-is-row" hidden><span>Say yes or no</span><button type="button" data-say="no">No</button><button type="button" data-say="yes">Yes</button></div>
+              </div>
+              <button type="button" class="talk js-talk"><span class="talk-keys" aria-hidden="true"><i>⌃</i><i>⌥</i><i>V</i></span><span class="js-talk-label">Press to say it</span></button>
+            </div>
+          </div>
+          <p class="sr-only js-needs-live" role="status"></p>
+        </div>
+      </section>
+
+      <section class="slab slab-done" id="done" data-lit="done" aria-labelledby="done-title">
+        <div class="slab-in">
+          <div class="slab-head">
+            <h2 id="done-title"><span class="of-green">Green</span> is done.</h2>
+            <div>
+              <p class="lede">The tile says in one line what the agent did. The orchestrator looks at the result and tells you what to review. It merges and pushes only when you say so: “ship it”.</p>
+              <p class="lede">With Afterhours, that goes on while you sleep. Close the lid, and look at the green tiles in the morning.</p>
+            </div>
+          </div>
+          <div class="bed">
+          <div class="night-demo sketch">
+            <div class="night-chart">
+              <div class="n-time"><label for="night-range">Drag through the night</label><output class="js-n-time" for="night-range">01:20</output></div>
+              <input class="needs-js" type="range" id="night-range" min="0" max="480" step="5" value="140" aria-valuetext="01:20" />
+              <div class="n-rows">
+                <div class="n-row is-done" data-from="0" data-to="55"><span>Checkout retries</span><div><i style="--from: 0; --len: 0.1146"></i></div><b class="chip done">Done</b></div>
+                <div class="n-row is-done" data-from="0" data-to="130"><span>New footer</span><div><i style="--from: 0; --len: 0.2708"></i></div><b class="chip done">Done</b></div>
+                <div class="n-row" data-from="0" data-to="215"><span>Dutch translation</span><div><i style="--from: 0; --len: 0.4479"></i></div><b class="chip working">Working</b></div>
+                <div class="n-row" data-from="0" data-to="270"><span>Move sessions to Redis</span><div><i style="--from: 0; --len: 0.5625"></i></div><b class="chip working">Working</b></div>
+                <div class="n-head" aria-hidden="true"><i class="js-n-head" style="--at: 0.2917"></i></div>
+              </div>
+              <div class="n-axis" aria-hidden="true"><span>23:00</span><span>01:00</span><span>03:00</span><span>05:00</span><span>07:00</span></div>
+            </div>
+            <div class="after">
+              <p class="a-head"><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg><b>Afterhours</b><span class="chip night js-n-chip">On</span></p>
+              <p class="a-line js-n-line">Keeping 2 agents going</p>
+              <p class="a-meta js-n-meta">Lid closed · Battery 81%</p>
+              <p class="a-stops">Stops when</p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Work is done for 5 min</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-battery" /></svg>Battery under 20%</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>After 8 h</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-heat" /></svg><span>Heat guard, always on<small>Pauses agents if the Mac runs hot</small></span></li>
+              </ul>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slab slab-plan" id="board" aria-labelledby="board-title">
+        <div class="slab-in">
+          <div class="slab-head">
+            <h2 id="board-title">Not now?<br />Put it on the board.</h2>
+            <div>
+              <p class="lede">Every repo has a board. Tell the orchestrator “park: a gift note at checkout” and it’s a card. Bugs that agents run into along the way land in the Inbox. <kbd>⌘T</kbd> opens the board you had open last.</p>
+              <p class="lede">Only you move work to Ready, and only you start an agent on it. From there the card follows the work, and a click takes you from the card to its tile and back. Nothing is ever deleted: an archived card can come back.</p>
+            </div>
+          </div>
+          <div class="bed">
+            <div class="board sketch">
+              <div class="b-bar">
+                <span class="repo r-shop">shop</span>
+                <p class="b-says js-b-says" role="status">Drag a card from Ready to Running, or press the button.</p>
+                <button class="js-b-undo needs-js" type="button" hidden>Undo</button>
+                <button class="js-b-start needs-js" type="button">Start worker…</button>
+              </div>
+              <div class="b-cols">
+              <div class="b-col" data-col="inbox" data-name="Inbox">
+                <h3>Inbox <span>1</span></h3>
+                <ul>
+                  <li class="b-card" data-brief="Goal: a postcode with a space works. Done when: there is a test for it."><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Address form rejects postcodes with a space</button><p>Bug</p><p class="b-foot"><span>Claude Code</span><span class="b-id">ktrlc#21</span></p></li>
+                </ul>
+              </div>
+              <div class="b-col folds" data-col="ideas" data-name="Ideas">
+                <h3>Ideas <span>2</span></h3>
+                <ul>
+                  <li class="b-card" data-brief="Goal: a short note goes along with a gift. Done when: it is on the packing slip."><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Gift note at checkout</button><p class="b-foot"><span>You</span><span class="b-id">ktrlc#18</span></p></li>
+                  <li class="b-card" data-brief="Goal: one click puts a past order in the basket. Keep in mind: something can be sold out by now."><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">A “buy again” button on past orders</button><p class="b-foot"><span>Orchestrator</span><span class="b-id">ktrlc#19</span></p></li>
+                </ul>
+              </div>
+              <div class="b-col" data-col="ready" data-name="Ready">
+                <h3>Ready <span>2</span></h3>
+                <ul>
+                  <li class="b-card" data-brief="Goal: the checkout opens with the pickup point you used last. Keep in mind: a point can be closed by now. Done when: there is a test for both."><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Remember the chosen pickup point</button><p class="b-foot"><span>You</span><span class="b-id">ktrlc#17</span></p></li>
+                  <li class="b-card" data-brief="Goal: the checkout tests finish within two minutes. Keep in mind: don’t skip any."><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Checkout tests take six minutes</button><p class="b-foot"><span>Orchestrator</span><span class="b-id">ktrlc#20</span></p></li>
+                </ul>
+              </div>
+              <div class="b-col" data-col="running" data-name="Running">
+                <h3>Running <span>1</span></h3>
+                <ul>
+                  <li class="b-card" data-brief=""><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Voucher of 100% still asks for a payment</button><p>Bug</p><p class="b-run needs">Needs you: question</p><p class="b-foot"><span>You</span><span class="b-id">ktrlc#16</span></p></li>
+                </ul>
+              </div>
+              <div class="b-col" data-col="review" data-name="Review">
+                <h3>Review <span>1</span></h3>
+                <ul>
+                  <li class="b-card" data-brief=""><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Order mail shows the wrong day</button><p>Bug</p><p class="b-run finished">Claude Code finished</p><p class="b-foot"><span>Orchestrator</span><span class="b-id">ktrlc#14</span></p></li>
+                </ul>
+              </div>
+              <div class="b-col folds" data-col="done" data-name="Done">
+                <h3>Done <span>1</span></h3>
+                <ul>
+                  <li class="b-card" data-brief=""><button class="title" type="button" aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight">Dark mode for the shop</button><p class="b-run finished">Codex finished</p><p class="b-foot"><span>You</span><span class="b-id">ktrlc#12</span></p></li>
+                </ul>
+              </div>
+              </div>
+              <div class="b-cover" inert>
+                <div class="b-sheet" role="dialog" aria-labelledby="b-sheet-title">
+                  <h3 id="b-sheet-title">Start a worker on <span class="js-b-id">ktrlc#17</span></h3>
+                  <dl>
+                    <dt>Runs on</dt><dd>Claude Code · opus 5.5</dd>
+                    <dt>Works in</dt><dd>Its own worktree, on a new branch from main</dd>
+                    <dt>Permissions</dt><dd>Auto</dd>
+                    <dt>What it is told</dt><dd></dd>
+                  </dl>
+                  <div class="b-told">
+                    <p><span class="js-b-id">ktrlc#17</span>: <span class="js-b-title"></span></p>
+                    <p class="js-b-brief"></p>
+                    <p><span class="js-b-id">ktrlc#17</span> is a card on the user’s board in Ktrl. They review the result there: do not merge, push, publish or release anything.</p>
+                  </div>
+                  <footer>
+                    <button type="button" data-answer="move">Only move the card</button>
+                    <button type="button" data-answer="cancel">Cancel</button>
+                    <button class="go" type="button" data-answer="start">Start worker</button>
+                  </footer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slab" id="restart" aria-labelledby="restart-title">
+        <div class="slab-in">
+          <div class="slab-head">
+            <h2 id="restart-title">Restart Ktrl.<br />Agents come back.</h2>
+            <div>
+              <p class="lede">Each Claude Code and Codex agent returns to its own tile, in the same conversation. One that was busy checks how far it got and carries on. An open question is asked again.</p>
+            </div>
+          </div>
+          <div class="restart sketch" data-now="open">
+            <div class="rs-bar">
+              <button class="js-rs-update needs-js" type="button">Restart for an update</button>
+              <button class="js-rs-quit needs-js" type="button">Quit and open again</button>
+              <p class="rs-says js-rs-says" role="status"></p>
+            </div>
+            <div class="rs-window">
+              <article class="tile" data-state="working">
+                <header><i class="dot"></i><span class="repo r-shop">shop</span><span class="title">Checkout retries</span><span class="chip">Working</span></header>
+                <div class="term"><p class="t-run">Update(src/checkout/pay.ts)</p><p class="t-say">Now the tests.</p><p class="t-you t-back">[ktrl] Ktrl restarted; this is the same conversation. Check how far your last step got before you repeat it, then carry on.</p><p class="t-say t-back">The change in pay.ts is saved, but the tests had not run yet. Running them now.</p><p class="t-prompt">&nbsp;</p></div>
+                <footer><span>ktrl/checkout-retries</span><span>opus 5.5</span></footer>
+              </article>
+              <article class="tile" data-state="working">
+                <header><i class="dot"></i><span class="repo r-api">api</span><span class="title">Move sessions to Redis</span><span class="chip">Working</span></header>
+                <div class="term"><p class="t-run">Edited src/session/store.ts</p><p class="t-say">Next: sign-out has to clear both stores.</p><p class="t-you t-back">[ktrl] Ktrl restarted; this is the same conversation. Check how far your last step got before you repeat it, then carry on.</p><p class="t-say t-back">store.ts is complete. Going on with sign-out.</p><p class="t-prompt">&nbsp;</p></div>
+                <footer><span>ktrl/move-sessions-to-redis</span><span>codex · gpt-5.5</span></footer>
+              </article>
+              <div class="rs-closed" aria-hidden="true"><p>Ktrl is closed</p></div>
+              <div class="rs-card" role="group" aria-labelledby="rs-card-title" inert>
+                <h3 id="rs-card-title">Pick up where you left off?</h3>
+                <p>These 2 agents can go on in the same conversation.</p>
+                <ul>
+                  <li><i class="dot"></i>Checkout retries<span>was in the middle of something</span></li>
+                  <li><i class="dot"></i>Move sessions to Redis<span>was in the middle of something</span></li>
+                </ul>
+                <footer><button class="js-rs-bring" type="button">Bring them back</button><button class="js-rs-later" type="button">Not now</button></footer>
+              </div>
+            </div>
+          </div>
+          <p class="rs-not">Copilot CLI, OpenCode and Gemini CLI agents don’t come back yet; their worktrees and branches stay. Dev servers and other background tasks stop with a restart.</p>
+        </div>
+      </section>
+
+      <section class="crew wrap" id="agents" aria-labelledby="agents-title">
+        <div class="crew-head">
+          <h2 id="agents-title">Bring the agents you already use.</h2>
+          <p class="lede">Ktrl runs the command-line agents you’re signed in to, on your own plan or API key. You can mix them. Pick one for the orchestrator and one for the rest, and write down when to use which.</p>
+        </div>
+        <div class="route sketch">
+          <div class="route-you">
+            <p class="r-label">Your rules, in your own words</p>
+            <blockquote>Mainly Claude. Use Codex only for big refactors. Small fixes go to OpenCode.</blockquote>
+            <label for="plan-range">Claude Code plan used <output class="js-plan" for="plan-range">62%</output></label>
+            <div class="plan-track">
+              <input class="needs-js" type="range" id="plan-range" min="40" max="100" value="62" />
+              <span class="plan-limit needs-js" aria-hidden="true">90%</span>
+            </div>
+            <p class="r-next">The next agent runs on <b class="js-next">Claude Code</b></p>
+            <p class="r-note needs-js">Drag past 90%: that plan is nearly full, so Ktrl picks one with room.</p>
+            <p class="sr-only js-route-live" role="status"></p>
+          </div>
+          <div class="route-app">
+            <div class="pane route-says">
+              <header><i class="dot done"></i><span class="title">Orchestrator</span><span class="chip done">Ready</span></header>
+              <div class="term">
+                <p class="t-you">add retries to the payment call in shop</p>
+                <p class="t-say js-route">Started on Claude Code, your first choice.</p>
+              </div>
+            </div>
+            <div class="route-tiles">
+              <article class="tile route-tile" data-state="working" data-cli="claude">
+                <header><i class="dot"></i><span class="repo r-shop">shop</span><span class="title">Payment retries</span><span class="chip">Working</span></header>
+                <div class="term"><p class="cli-name"><b>Claude Code</b><span>opus 5.5</span></p><p class="t-run">Read(src/payment/client.ts)</p><p class="t-say">I’ll retry twice, with a short pause.</p><p class="t-prompt"></p></div>
+                <footer><span>ktrl/payment-retries</span><span>opus 5.5</span></footer>
+              </article>
+              <article class="tile route-tile" data-state="working" data-cli="codex">
+                <header><i class="dot"></i><span class="repo r-shop">shop</span><span class="title">Payment retries</span><span class="chip">Working</span></header>
+                <div class="term"><p class="cli-name"><b>&gt;_ OpenAI Codex</b><span>gpt-5.5</span></p><p class="x-run"><b>Explored</b></p><p class="x-out">Read src/payment/client.ts</p><p class="x-run"><b>Working</b> (12s • esc to interrupt)</p><p class="x-prompt">Ask Codex to do anything</p></div>
+                <footer><span>ktrl/payment-retries</span><span>codex · gpt-5.5</span></footer>
+              </article>
+            </div>
+          </div>
+        </div>
+        <table class="matrix" role="table">
+          <caption>What Ktrl shows depends on what each agent shares</caption>
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader"><span class="sr-only">What Ktrl does</span></th><th scope="col" role="columnheader">Claude<span> Code</span></th><th scope="col" role="columnheader">Codex</th><th scope="col" role="columnheader">Copilot<span> CLI</span></th><th scope="col" role="columnheader">Open&shy;Code</th><th scope="col" role="columnheader">Gemini<span> CLI</span></th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Runs as orchestrator or agent<small>Pick one for each, or mix them</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span><sup>1</sup></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Live status on its tile<small>Working, needs you, done</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span><sup>1</sup></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">What it did, in a line<small>When it finishes or asks</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span><sup>1</sup></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Tokens per model and day<small>With API prices for known models</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Orchestrator picks up after a restart<small>In the same conversation</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Agents come back after a restart<small>In their own tile, in the same conversation</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">How much of your plan is left<small>So work goes where there’s room</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span><sup>2</sup></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Long context<small>For the orchestrator</small></th><td role="cell"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Yes</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td><td role="cell"><span class="no" aria-hidden="true">–</span><span class="sr-only">No</span></td></tr>
+          </tbody>
+        </table>
+        <p class="matrix-note"><sup>1</sup> After you click Connect once, in the setup or in Settings. <sup>2</sup> With <code>gh</code> signed in.</p>
+      </section>
+
+      <section class="app wrap" id="app" aria-labelledby="app-title">
+        <h2 id="app-title">This is Ktrl itself.</h2>
+        <p class="lede">Real pictures of the app, with example repos.</p>
+        <div class="shots">
+          <div class="shot-tabs needs-js" role="tablist" aria-label="Pictures of Ktrl">
+            <button type="button" role="tab" id="shot-tab-tiles" aria-controls="shot-tiles" aria-selected="true">Side by side</button>
+            <button type="button" role="tab" id="shot-tab-needs" aria-controls="shot-needs" aria-selected="false">Needs you</button>
+            <button type="button" role="tab" id="shot-tab-usage" aria-controls="shot-usage" aria-selected="false">Usage</button>
+            <button type="button" role="tab" id="shot-tab-skills" aria-controls="shot-skills" aria-selected="false">Skills</button>
+          </div>
+            <div class="shot on" id="shot-tiles">
+              <img class="shot-light" src="img/tiles-light.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="Ktrl with four agents in tiles: three are working and one is done." />
+              <img class="shot-dark" src="img/tiles-dark.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="Ktrl with four agents in tiles: three are working and one is done." />
+              <p>Every agent has a tile with its own live terminal.</p>
+            </div>
+            <div class="shot" id="shot-needs">
+              <img class="shot-light" src="img/needs-light.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="Ktrl with one large amber tile that asks permission to run a test, and three smaller tiles." />
+              <img class="shot-dark" src="img/needs-dark.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="Ktrl with one large amber tile that asks permission to run a test, and three smaller tiles." />
+              <p>The tile that waits for you grows and gets the keyboard, so your next key answers it.</p>
+            </div>
+            <div class="shot" id="shot-usage" style="--look: 50%">
+              <img class="shot-light" src="img/usage-light.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="The usage page in Ktrl: total tokens, tokens per CLI and a chart per day." />
+              <img class="shot-dark" src="img/usage-dark.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="The usage page in Ktrl: total tokens, tokens per CLI and a chart per day." />
+              <p>What is left of your plans, and tokens per day, CLI and repo. The numbers here are sample data.</p>
+            </div>
+            <div class="shot" id="shot-skills" style="--look: 24%">
+              <img class="shot-light" src="img/skills-light.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="The Skills panel in Ktrl: a list of skills, each with a switch and the result of its scan." />
+              <img class="shot-dark" src="img/skills-dark.webp" width="2240" height="1363" loading="lazy" decoding="async" alt="The Skills panel in Ktrl: a list of skills, each with a switch and the result of its scan." />
+              <p>Hand-picked skills. Each one says who gets it and what the scanner found.</p>
+            </div>
+        </div>
+      </section>
+
+      <section class="more wrap" aria-labelledby="more-title">
+        <h2 id="more-title">Small things you’ll use every day.</h2>
+        <dl class="more-list">
+          <div><dt>Go anywhere <kbd>⌘K</kbd></dt><dd>Start an agent, jump to one or open a setting without the mouse. It works on this page too.</dd></div>
+          <div><dt>Resize any tile <kbd>⌘⇧E</kbd></dt><dd>Drag the edge between two tiles. Double-click it to put it back, or even out all of them at once.</dd></div>
+          <div><dt>Drop files on an agent</dt><dd>Files, images and text land in its prompt. Nothing is sent until you press Enter.</dd></div>
+          <div><dt>Skills, scanned first</dt><dd>Switch on any of 11 hand-picked skills. Ones you add yourself are checked for risky instructions.</dd></div>
+          <div><dt>Long context</dt><dd>With Claude Code, old parts of the conversation fold into summaries instead of getting lost.</dd></div>
+          <div><dt>See where your tokens went</dt><dd>Per agent, model, day and repo, and what they would cost at API prices.</dd></div>
+        </dl>
+      </section>
+
+      <section class="privacy-wrap" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy">
+          <h2 id="privacy-title">Ktrl has no server. Your work stays on your Mac.</h2>
+          <div class="privacy-grid">
+            <div>
+              <ul>
+                <li><b>No account, no analytics.</b> What Ktrl keeps is in one folder, <code>~/.ktrl</code>.</li>
+                <li><b>Agents talk to their own provider,</b> the same as when you run them in a terminal.</li>
+                <li><b>Your voice becomes text on your Mac.</b> No sound leaves it, and agents can’t use the microphone.</li>
+                <li><b>Signed and notarized by Apple.</b> Ktrl only installs updates signed with its own key.</li>
+              </ul>
+              <p class="privacy-out">What does go out: a question to GitHub whether there’s a new version, a skill scanner it downloads once, and encrypted notifications if you link a phone. <a class="link" href="#faq-data">Read the details</a></p>
+            </div>
+            <div class="art art-mac" data-art="mac" aria-hidden="true"><pre data-cols="51" data-rows="20" style="--cols: 51">    .------------------------------------.
+    |                                    |
+    |  <i class="t">on</i> <i class="t">this</i> <i class="t">Mac</i>                       |
+    |                                    |
+    |  voice to text ............. <i class="d">here</i>  |
+    |  settings, rules ........... <i class="d">here</i>  |
+    |  usage counts .............. <i class="d">here</i>  |
+    |  your account .............. <i class="d">none</i>  |
+    |                                    |
+    '------------------------------------'
+   /                                      \
+  /________________________________________\
+        |          |           |
+        |          |           '--&gt; <i class="w">phone</i>
+        |          |                encrypted,
+        |          |                if you link one
+        |          '--&gt; <i class="w">github</i>
+        |               new version?
+        '--&gt; <i class="w">provider</i>
+             what your agents send, as always</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="news wrap" id="new" aria-labelledby="new-title">
+        <div class="news-head">
+          <h2 id="new-title">What’s new.</h2>
+          <p class="lede">Updates install in the background. You choose when Ktrl restarts: right away, or once your agents are done.</p>
+          <p><a class="link" href="https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md">Read the full changelog</a></p>
+        </div>
+        <ol class="releases">
+          <li><h3>0.6</h3><time datetime="2026-12">December 2026</time><p>Claude Code and Codex agents come back after a restart. A task board for every repo, and workers you start from a card.</p></li>
+          <li><h3>0.5</h3><time datetime="2026-12-16">16 December 2026</time><p>Talk to Ktrl and hear an answer. Away mode for lunch and breaks. Answer questions from your phone. Urgent cards above every app.</p></li>
+          <li><h3>0.4</h3><time datetime="2026-12-14">14 December 2026</time><p>Drag the edges between tiles. An agent that needs you gets the keyboard.</p></li>
+          <li><h3>0.3</h3><time datetime="2026-12-14">14 December 2026</time><p>A calmer look, the Skills Hub, <span class="nowrap">⌘K</span>, routing rules and a detailed usage page.</p></li>
+          <li><h3>0.2</h3><time datetime="2026-12-09">9 December 2026</time><p>Codex, Copilot CLI, OpenCode and Gemini CLI next to Claude Code.</p></li>
+          <li><h3>0.1</h3><time datetime="2026-12-08">8 December 2026</time><p>The first release: one chat that starts agents in the right repos.</p></li>
+        </ol>
+      </section>
+
+      <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions and answers.</h2>
+        <div class="faq-list">
+          <p class="faq-group">Getting started</p>
+          <details class="qa">
+            <summary><h3>What do I need to run Ktrl?</h3></summary>
+            <p>A Mac with macOS 12 or later (Apple Silicon or Intel) and an AI coding agent you can sign in to, with a subscription or an API key. The first-run setup finds the ones on your Mac, and installs one and signs you in if you have none yet. Long context also needs Node.js 20 or newer, and Voice needs macOS 26.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Which AI coding agents does it work with?</h3></summary>
+            <p>Claude Code, Codex, Copilot CLI, OpenCode and Gemini CLI: the ones you already use in your terminal. Ktrl finds them during setup, and you pick a default for the orchestrator and one for agents. You can mix them: ask for a task on another AI, or let the orchestrator switch when one plan is nearly used up. Routing tells it which ones it may use, and when.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Is Ktrl free?</h3></summary>
+            <p>Yes. The agents run on your own plans or API keys, so their usage counts there, the same as running them yourself.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Does it work on Windows or Linux?</h3></summary>
+            <p>Not yet. Ktrl is macOS only for now.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>How do I uninstall it?</h3></summary>
+            <p>Settings → About → Uninstall. It keeps your settings for a later install; the menu next to the button also deletes all of Ktrl’s data, worktrees included.</p>
+          </details>
+          <p class="faq-group">While it works</p>
+          <details class="qa">
+            <summary><h3>How many agents can run at once?</h3></summary>
+            <p>Eight by default, up to sixteen in Settings → Agents. Each agent is its own process, which usually takes 200–400 MB of memory, so your Mac sets the real limit.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Do agents touch my main checkout?</h3></summary>
+            <p>The orchestrator decides per task. Bigger work, or work in a repo where another agent is already busy, gets its own git worktree on a <code>ktrl/</code> branch; small changes can run in place. Branches stay in your repo until you merge or delete them.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>What happens when an agent needs me?</h3></summary>
+            <p>Its tile turns amber and grows so you can answer right there. If you’re in another app, a card comes up in the middle of the screen, even in a Focus mode, and stays until you open or close it. While you’re away, a phone you paired gets a notification when an agent has a question.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>What does the orchestrator remember?</h3></summary>
+            <p>With Claude Code, Codex, Copilot CLI or OpenCode, its conversation survives a restart; Gemini CLI starts a new one. It remembers your repos and their nicknames. With long context on, built on <a href="https://github.com/ranxianglei/billion-context">billion-context</a>, old turns fold into summaries instead of being compacted away. Start fresh any time with New conversation.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Can agents keep working with the lid closed?</h3></summary>
+            <p>Yes, with Afterhours. It needs a one-time admin setup, stops when the work is done or your battery or time limit is reached, and pauses agents while the Mac is hot with the lid closed.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>Can I plan work for later?</h3></summary>
+            <p>Yes. Every repo has a task board with Inbox, Ideas, Ready, Running, Review and Done. You, the orchestrator and your agents can add cards. Only you move a card to Ready, and only you start an agent on it.</p>
+          </details>
+          <details class="qa" id="faq-restart">
+            <summary><h3>What happens to my agents when Ktrl restarts?</h3></summary>
+            <p>Claude Code and Codex agents come back in their own tile, in the same conversation: by themselves after an update, and after you quit or after a crash once you press “Bring them back”. Copilot CLI, OpenCode and Gemini CLI agents don’t come back yet, but their worktrees and branches stay. Dev servers and other background tasks stop. If Ktrl can’t save your agents, it doesn’t restart but asks. Coming from 0.5.0 or older? Let your agents finish before that one update, because the old version doesn’t save them.</p>
+          </details>
+          <p class="faq-group">Voice, phone and your data</p>
+          <details class="qa">
+            <summary><h3>What do I need to talk to Ktrl?</h3></summary>
+            <p>A Mac with macOS 26, and English for now. Switch it on in the setup or in Settings → Voice. Only a small app inside Ktrl, “Ktrl Voice”, gets the microphone; your agents can’t use it. It’s open only while you hold the key or Conversation mode is on, and the island at the notch shows it.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>What can my phone do?</h3></summary>
+            <p>See your agents, read the last lines of their terminals, and answer their questions. It can’t approve commands, start or stop agents, or change settings. Phone access is off until you switch it on, works only on Wi-Fi networks you allow, and every phone has a Revoke button in Settings → Phone.</p>
+          </details>
+          <details class="qa" id="faq-data">
+            <summary><h3>Where does my data go?</h3></summary>
+            <p>It stays on your Mac, in <code>~/.ktrl</code>. Agents talk to their own AI provider, exactly as they do when you run them yourself. What you say becomes text on your Mac and goes to the orchestrator like a line you type. Phone notifications go through Apple’s or Google’s push service, encrypted. Ktrl has no server and no analytics. It asks GitHub whether there’s a new version, and downloads its skill scanner (about 60 MB) once, the first time you open Skills.</p>
+          </details>
+          <details class="qa">
+            <summary><h3>How do updates work?</h3></summary>
+            <p>Ktrl checks GitHub for new releases (every hour by default) and installs them in the background. It only accepts updates signed with Ktrl’s own key. You choose when it restarts: right away, or by itself once your agents are done.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="get wrap" aria-labelledby="get-title">
+        <div class="get-top">
+          <h2 id="get-title">Give your agents a window.</h2>
+          <div>
+            <p class="lede">You need a Mac with macOS 12 or later and one coding agent you can sign in to. The setup finds the ones you have, or installs one with you.</p>
+            <div class="actions">
+              <a class="btn btn-main js-download" href="https://github.com/stijnswapped/ktrl/releases/latest">
+                <svg class="apple" aria-hidden="true"><use href="#i-apple" /></svg>
+                <span class="js-label">Download for Mac</span>
+              </a>
+              <a class="btn btn-ink" href="#try">Try it on this page</a>
+            </div>
+            <p class="fine js-release-line">Free. macOS 12 or later, Apple Silicon and Intel.</p>
+          </div>
+        </div>
+        <p class="sr-only">Ktrl</p>
+        <div class="art art-word wide" data-art="word" aria-hidden="true"><pre data-cols="118" data-rows="16" style="--cols: 118"><i class="w">K</i>K<i class="d">K</i>KKKK         KKKKKKK        TTTTTTTTTTTTTTTTTTTTT<i class="n">T</i>TT         RRRRRRRRRRRRR<i class="d">R</i>RRR                LLLLLLL
+KKKKKKK        KKKKKKK         TTTTTTTTTTTTTTTTTTTTTTTT         RRRRRR<i class="d">R</i>RRRRRRRRRRRRR             LLLL<i class="w">L</i>LL
+KKKKKKK       KKKKKKKK         TTTTTTTTTT<i class="n">T</i>TTTTTTTTTTTTT         RRRRRRRRRRRRRRRRRRRRRR           LLLLLLL
+KKKKKKK      KKKKKKKK                  TTTTTTTT                 RRRRRRR        RRRRR<i class="w">R</i>RR          LLLLLLL
+KKKKKKK     KKKKKKKK                   TTTTTTTT                 RRRRRRR         RRRRRRR          LLLLLLL
+KKKKKKK    KKKKKKKK                    TTTTTTTT                 RR<i class="d">R</i>RRRR         RRRRRRR          LLLLLLL
+KKKKKKKKKKKKKKKKKK                     TTTTTTTT                 RRRRRRR        RRRRRRR           LLLLLLL
+KKKKKKKKKKKKKKKKK                      T<i class="d">T</i>TTTTTT                 RRRRRRRRRRRRRRRRRRRRRR           LLLLLLL
+KKKKKKKKKKKKKKKKKK                     TTTT<i class="w">T</i>T<i class="d">T</i>T                 RRRRRRR<i class="n">R</i>RRRRRRRRRRRR             LLLLLLL
+KKKKKKK    KKKKKKK                     TTTTTTTT                 RRRRRRRRRRRRRRRRR                L<i class="d">L</i>LLLLL
+KKKKKKK     KKK<i class="n">K</i>KKK                    TTTTTTTT                 R<i class="w">R</i>RRRRR    RRRRRRR               LLLLLLL
+KKKKKKK     KKKKKKKK                   TTTTTTTT                 RRRRRRR     RRRRRRR              LLLLLLL
+KKKKKKK      KKKKKKKK                  TTTTTTTT                 RRRRRRR      RRRRRRR             LL<i class="w">L</i>LLLL
+KKKKKKK       <i class="w">K</i>KKKKKKK                 TTTTTTT<i class="d">T</i>                 RRRRRRR      RRRRRRRR            LLLLLLLLLLLLLLLLLLLLL
+KKKKKKK        <i class="d">K</i>KKKKKKK                TTTTT<i class="n">T</i>TT                 RRRRRRR       RRRRRRRR           LLLLLLLLLL<i class="n">L</i>LLLLLLLLLL
+KKKKKKK         KKKKKKKK               TTTTTTTT                 RRRRRRR        RRRRRRRR          LLLL<i class="d">L</i>LLLLLLLLLLLLLLLL</pre></div>
+        <div class="art art-word small" data-art="word-small" aria-hidden="true"><pre data-cols="54" data-rows="7" style="--cols: 54"><i class="w">K</i>K<i class="d">K</i>K   KKKK   TTTTTTTTTTT    RRRRRRRRR      LLL
+KKKK  K<i class="d">K</i>KK        TTTT       RRRR   RRR     LLL
+KKKK KKKK         TTT        RRR    RRRR    LLL
+KKKKKKKK          TTT        RRRRRRRRRR     LLL
+KKKK KKKK         TTT        RRRR RRR       LLL
+KKKK  KKKK        TTT        RRR   RRR      LLLL
+KKKK   KKKK       TTT        RRR    RR<i class="d">R</i>     LLLLLLLLLL</pre></div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <div class="foot-top">
+        <div>
+          <a class="brand" href="#top" aria-label="Ktrl, to the top"><svg class="mark" viewBox="0 0 64 44" aria-hidden="true"><use href="#mark" /></svg><span class="wordmark">ktrl</span></a>
+          <p>Run your coding agents side by side, on your Mac.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div>
+            <p>This page</p>
+            <a href="#try">Try it</a>
+            <a href="#how">How it works</a>
+            <a href="#agents">Agents</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div>
+            <p>On GitHub</p>
+            <a class="js-latest-link" href="https://github.com/stijnswapped/ktrl/releases/latest">Latest release</a>
+            <a href="https://github.com/stijnswapped/ktrl/releases">All releases</a>
+            <a href="https://github.com/stijnswapped/ktrl/blob/main/CHANGELOG.md">Changelog</a>
+            <a href="https://github.com/stijnswapped/ktrl/issues/new/choose">Report a problem</a>
+          </div>
+        </nav>
+      </div>
+      <div class="foot-end">
+        <span>Made by Stijn at <a href="https://swapped.nl">Swapped</a></span>
+        <span>© 2026 Ktrl. Claude and other product names are trademarks of their owners; Ktrl is an independent project.</span>
+      </div>
+    </footer>
   </body>
 </html>

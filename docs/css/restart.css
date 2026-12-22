@@ -1,0 +1,238 @@
+/* Restarting, and the pictures of the app itself */
+
+.restart {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(28px, 4vw, 52px);
+  padding: clamp(12px, 2.6vw, 36px);
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+.rs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+html:not(.js) .rs-bar {
+  display: none;
+}
+.rs-bar button,
+.rs-card button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-weight: 500;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: transform 140ms var(--ease-out);
+}
+.rs-bar .js-rs-update,
+.rs-card .js-rs-bring {
+  color: var(--ink-fg);
+  background: var(--ink);
+  box-shadow: none;
+}
+.rs-bar button:active,
+.rs-card button:active {
+  transform: scale(0.97);
+}
+.rs-says {
+  flex: 1 1 280px;
+  min-height: 1.5em;
+  color: var(--text-2);
+  text-align: right;
+}
+.rs-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 340px;
+}
+.rs-window .tile {
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.restart:not([data-now='open']) .tile,
+.rs-window .tile.gone {
+  opacity: 0;
+  transform: scale(0.98);
+  transition-duration: 140ms;
+}
+.restart:not([data-now='open']) .tile {
+  visibility: hidden;
+}
+.rs-closed,
+.rs-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.rs-closed {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.restart:is([data-now='closed'], [data-now='ask']) .rs-closed,
+.restart[data-now='ask'] .rs-card {
+  opacity: 1;
+  visibility: visible;
+}
+.restart[data-now='ask'] .rs-closed p {
+  visibility: hidden;
+}
+.rs-card {
+  width: min(400px, calc(100% - 24px));
+  height: fit-content;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -24px rgba(20, 20, 30, 0.45);
+  transform: translateY(8px);
+}
+.restart[data-now='ask'] .rs-card {
+  transform: none;
+}
+.rs-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.rs-card > p {
+  margin-top: 4px;
+  color: var(--text-2);
+}
+.rs-card ul {
+  margin: 14px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.rs-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 5px 0;
+}
+.rs-card li span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.rs-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rs-not {
+  margin-top: 18px;
+  max-width: 78ch;
+  color: var(--muted);
+}
+
+/* ---------- the app itself ---------- */
+
+.app {
+  padding-bottom: var(--space-section);
+}
+.app .lede {
+  margin-top: 14px;
+}
+.shot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 28px 0 14px;
+}
+.shot-tabs button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-weight: 500;
+}
+.shot-tabs button[aria-selected='true'] {
+  color: var(--ink-fg);
+  background: var(--ink);
+}
+@media (hover: hover) {
+  .shot-tabs button[aria-selected='false']:hover {
+    background: var(--hover);
+  }
+}
+.js .shot:not(.on),
+.shot-dark {
+  display: none;
+}
+.shot + .shot {
+  margin-top: 40px;
+}
+.js .shot + .shot {
+  margin-top: 0;
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 70px -40px rgba(20, 20, 30, 0.5);
+}
+.shot p {
+  margin-top: 16px;
+  max-width: 68ch;
+  color: var(--text-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .shot-dark {
+    display: block;
+  }
+  :root:not([data-theme='light']) .shot-light {
+    display: none;
+  }
+}
+:root[data-theme='dark'] .shot-dark {
+  display: block;
+}
+:root[data-theme='dark'] .shot-light {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .rs-bar button {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+    text-align: center;
+  }
+  .rs-says {
+    flex-basis: 100%;
+    min-height: 3em;
+    text-align: left;
+  }
+  .rs-window {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 620px;
+  }
+  .rs-card li {
+    flex-wrap: wrap;
+    gap: 0 9px;
+  }
+  .rs-card li span {
+    flex-basis: 100%;
+    padding-left: 17px;
+  }
+  .shot-tabs {
+    gap: 0;
+  }
+  .shot-tabs button {
+    padding-inline: 9px;
+  }
+  /* the whole window would be too small to read: show the part it is about */
+  .shot img {
+    aspect-ratio: 0.85;
+    object-fit: cover;
+    object-position: var(--look, 100%) 0;
+  }
+}

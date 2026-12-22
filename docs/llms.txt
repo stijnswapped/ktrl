@@ -6,9 +6,11 @@ Ktrl runs the coding CLIs you already have, on your own plans or API keys. It ha
 
 ## Features
 
-- Orchestrator: ask for work in plain words, across several repos. It starts one agent per task, sums up the results, and can merge and push.
+- Orchestrator: ask for work in plain words, across several repos. It starts one agent per task, sums up the results, and merges and pushes only when you say so. With Claude Code, Codex, Copilot CLI or OpenCode its conversation survives a restart; Gemini CLI starts a new one.
 - Git worktrees: bigger work gets its own git worktree on a `ktrl/` branch, so agents don't collide. Small changes can run in place.
-- Tiles: every agent has a live terminal tile. It turns amber and grows when the agent needs you, and green when it's done. Eight agents at once by default, up to sixteen in Settings.
+- Tiles: every agent has a live terminal tile. It turns amber, grows and gets the keyboard when the agent needs you, and green when it's done. You can drag the edges between tiles. Eight agents at once by default, up to sixteen in Settings.
+- Task boards: every repo has a board (Inbox, Ideas, Ready, Running, Review, Done). You, the orchestrator and agents add cards; only you move a card to Ready and start an agent on it. The card then follows the work. Cards can hold notes, links, images and files, and an archived card can come back.
+- Restarts: Claude Code and Codex agents come back after Ktrl restarts, in their own tile and the same conversation: by themselves after an update, and after quitting or a crash when you say so. Copilot CLI, OpenCode and Gemini CLI agents don't come back yet; their worktrees and branches stay. Dev servers and other background tasks stop.
 - Mixing CLIs: choose a default CLI and model for the orchestrator and for agents, and set rules (Routing) for which CLIs it may use and when.
 - Usage: how much is left of your Claude Code, Codex and Copilot plans, and tokens per CLI, model, day and repo. OpenCode and Gemini CLI don't share a plan limit.
 - Urgent cards: when an agent asks something, needs permission or has a plan to approve, a card comes up in the middle of the screen, above every app.

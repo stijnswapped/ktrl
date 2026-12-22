@@ -1,0 +1,552 @@
+/* The parts of Ktrl the sketches share. Shapes and sizes follow the app:
+   ui/src/components/pane.css, Tile.svelte and sidebar/. */
+
+.win,
+.pane,
+.tile,
+.sketch {
+  font: 400 13px/1.45 var(--app);
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* ---------- the window ---------- */
+
+.win {
+  display: grid;
+  grid-template-columns: 48px 196px minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: 0;
+  height: 640px;
+  padding: 28px 8px 8px 0;
+  border-radius: 16px;
+  background: var(--app-ground);
+  box-shadow: var(--shadow-win);
+  position: relative;
+}
+.lights {
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  display: flex;
+  gap: 7px;
+}
+.lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.lights i + i {
+  background: #febc2e;
+}
+.lights i + i + i {
+  background: #28c840;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 18px;
+  color: var(--muted);
+}
+.rail > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 9px;
+}
+.rail > .on {
+  color: var(--text);
+  background: var(--hover);
+}
+.rail > :last-child {
+  margin-top: auto;
+}
+.rail .mark {
+  width: 20px;
+  height: 14px;
+}
+.panel {
+  padding: 18px 10px 0 4px;
+  min-width: 0;
+}
+.panel .wordmark {
+  font-size: 14px;
+  padding-left: 8px;
+}
+.p-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--muted);
+}
+.p-btn.new {
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.p-btn span:last-child {
+  font: 11px var(--app);
+  color: var(--muted);
+}
+.p-sec {
+  margin: 18px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.p-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.p-group > p {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.p-group:not(:has(.p-row)) {
+  display: none;
+}
+.p-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+.p-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p-row small {
+  font-size: 12px;
+  color: var(--text-2);
+}
+[data-group='needs'] .p-row {
+  background: var(--hover);
+}
+
+/* ---------- a pane, and a tile: a pane with a state ---------- */
+
+.pane,
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow-pane);
+}
+.pane > header,
+.tile > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  min-width: 0;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tile {
+  container: tile / size;
+  transition: box-shadow 200ms ease;
+}
+.tile[data-state='needs'] {
+  box-shadow:
+    0 0 0 2px var(--needs-line),
+    0 12px 32px -12px color-mix(in srgb, var(--needs-line) 60%, transparent);
+}
+.tile[data-state='done'] {
+  box-shadow: 0 0 0 1.5px var(--done);
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+[data-state='working'] > header > .dot,
+[data-group='working'] .dot,
+.dot.working {
+  background: var(--working);
+}
+[data-state='needs'] > header > .dot,
+[data-group='needs'] .dot,
+.dot.needs {
+  background: var(--needs-line);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--needs-line) 28%, transparent);
+}
+[data-state='done'] > header > .dot,
+[data-group='done'] .dot,
+.dot.done {
+  background: var(--done);
+}
+
+.repo {
+  flex: none;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font: 500 11px/1 var(--mono);
+  --hue: 225;
+  color: hsl(var(--hue) var(--chip-fg));
+  background: hsl(var(--hue) var(--chip-bg));
+}
+.r-shop {
+  --hue: 22;
+}
+.r-api {
+  --hue: 318;
+}
+.r-web {
+  --hue: 225;
+}
+.r-app {
+  --hue: 172;
+}
+.chip {
+  flex: none;
+  padding: 5px 9px;
+  border-radius: 99px;
+  font: 500 11px/1 var(--app);
+  color: var(--muted);
+  background: var(--hover);
+}
+.chip.working,
+[data-state='working'] > header > .chip {
+  color: var(--working);
+  background: var(--working-soft);
+}
+.chip.needs,
+[data-state='needs'] > header > .chip {
+  color: var(--needs);
+  background: var(--needs-soft);
+}
+.chip.done,
+[data-state='done'] > header > .chip {
+  color: var(--done);
+  background: var(--done-soft);
+}
+.chip.night {
+  color: var(--night);
+  background: var(--night-soft);
+}
+
+/* what the agent needs, or what it did */
+.banner {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+  margin: 0 8px 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.banner b {
+  flex: none;
+  font-weight: 600;
+}
+.banner span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tile[data-state='working'] > .banner {
+  display: none;
+}
+[data-state='needs'] > .banner {
+  background: var(--needs-soft);
+}
+[data-state='needs'] > .banner b {
+  color: var(--needs);
+}
+[data-state='done'] > .banner {
+  background: var(--done-soft);
+}
+[data-state='done'] > .banner b {
+  color: var(--done);
+}
+
+/* the terminal; the scripts keep its newest line in view */
+.term {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  padding: 6px 14px 12px;
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: -0.01em;
+}
+.term > * {
+  flex: none;
+}
+.term p {
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.term .t-out {
+  padding-left: 1.2em;
+  color: var(--muted);
+}
+.term .t-say::before,
+.term .t-run::before {
+  content: '●';
+  display: inline-block;
+  width: 1.6em;
+  text-indent: 0;
+  font-size: 0.75em;
+  vertical-align: 0.1em;
+  color: #cf7350;
+}
+.term .t-run::before {
+  color: var(--done);
+}
+.term .t-say,
+.term .t-run {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+.term .t-you {
+  color: var(--text);
+  padding: 8px 10px;
+  margin-inline: -4px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.term .t-you::before {
+  content: '> ';
+  color: var(--muted);
+}
+/* the CLI's own prompt, at the bottom of its terminal */
+.term .t-prompt {
+  margin-top: auto;
+  padding: 7px 0;
+  border-block: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+.term .t-prompt::before {
+  content: '> ';
+  color: var(--text);
+}
+.term .t-mode {
+  color: #b3532f;
+}
+.t-new {
+  animation: line-in 240ms var(--ease-out) backwards;
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.tile > footer,
+.pane > footer {
+  display: flex;
+  gap: 12px;
+  flex: none;
+  height: 27px;
+  align-items: center;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  font: 11px/1 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tile > footer span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+/* a question in a terminal: here, the choices are real buttons */
+.ask {
+  padding: 12px 14px 8px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--needs-line);
+}
+.ask > p:first-child {
+  font-weight: 700;
+  color: var(--needs);
+  margin-bottom: 6px;
+}
+.ask > p {
+  margin-bottom: 6px;
+}
+.ask button {
+  display: block;
+  width: calc(100% + 16px);
+  min-height: 30px;
+  margin-inline: -8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-align: left;
+}
+.ask button::before {
+  content: '❯';
+  display: inline-block;
+  width: 1.4em;
+  opacity: 0;
+}
+.ask button:first-of-type::before {
+  opacity: 1;
+}
+.ask button:first-of-type {
+  color: var(--needs);
+}
+.ask button:active {
+  transform: scale(0.99);
+}
+@media (hover: hover) {
+  .ask:hover button::before {
+    opacity: 0;
+  }
+  .ask button:hover {
+    background: var(--needs-soft);
+    color: var(--needs);
+  }
+  .ask button:hover::before {
+    opacity: 1;
+  }
+}
+
+/* small tiles show less, as in the app: first the footer goes, then the
+   chip, then the terminal makes way for one line */
+.gist {
+  display: none;
+  padding: 2px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+@container tile (max-width: 300px) {
+  .tile > header > .chip,
+  .banner em {
+    display: none;
+  }
+}
+@container tile (max-width: 239px) or (max-height: 139px) {
+  .term,
+  .tile > footer {
+    display: none;
+  }
+  .gist {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* its name stays readable, on two lines if it needs them */
+@container tile (max-width: 239px) {
+  .tile > header {
+    height: auto;
+    min-height: 38px;
+    padding-block: 9px 6px;
+  }
+  .tile .title {
+    white-space: normal;
+    line-height: 1.3;
+  }
+}
+@container tile (max-height: 230px) {
+  .term .t-prompt,
+  .term .t-mode {
+    display: none;
+  }
+}
+@container tile (max-width: 159px) {
+  .tile > header {
+    height: auto;
+    align-items: flex-start;
+    padding: 10px 8px 6px 10px;
+  }
+  .tile > header > .dot {
+    margin-top: 5px;
+  }
+  .tile > header > .repo,
+  .tile > .banner {
+    display: none;
+  }
+  .tile .title {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .gist {
+    padding-inline: 10px;
+  }
+}
+
+/* a strip of many: the name, on two lines if it needs them */
+@container tile (max-height: 99px) {
+  .gist {
+    display: none;
+  }
+  .tile > header {
+    height: auto;
+    min-height: 0;
+    padding-block: 9px 6px;
+  }
+  .tile .title {
+    white-space: normal;
+    line-height: 1.3;
+  }
+}
+
+/* ---------- tiles in rows; js/tiles.js says where each one goes ---------- */
+
+.tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  gap: 0 0;
+  margin: -4px;
+  min-height: 0;
+}
+.tiles > .tile {
+  margin: 4px;
+  grid-column: span var(--span, 30);
+  transform-origin: 0 0;
+}
+/* with the script, each tile has a place of its own */
+.tiles.placed > .tile {
+  position: absolute;
+}
