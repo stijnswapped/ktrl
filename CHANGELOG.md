@@ -4,6 +4,40 @@ What changed in each Ktrl release, newest first. Every release is also on
 https://github.com/stijnswapped/ktrl/releases, and installed copies show its
 notes when they update.
 
+## 0.7.0 — 2026-12-23
+
+### Highlights
+
+- Do you use long context with Claude Code? Then update: auto mode's safety check was skipped, and every action it should have checked was allowed. Claude does the check again.
+- A full conversation is no longer a dead end: one button continues it in a new one, which knows your workers and what waits for you.
+- Choose the model and effort for each card, and sort several cards at once by asking.
+
+### New
+
+- Sort several cards at once by asking the orchestrator: "put 54, 55 and 58 in Ready", "those three are done". It can now move cards to Ready and Done when you ask for it, and the card says that the orchestrator did it. Nothing starts by itself.
+- Choose the CLI, model and effort for a card's worker, on the card or on its start screen, or ask the orchestrator to set them. Leave them empty for your default from Settings.
+- Effort (how hard an agent thinks) can be set for workers on Claude Code, Codex and Copilot CLI. Ktrl only offers the levels it knows a CLI or model takes. For OpenCode and Gemini CLI it can't be set.
+- When the orchestrator's conversation is full, its pane says so, with one button: "Continue in a new conversation". The new one knows what was said last, which workers there are and what waits for you, also when the old one can't answer anymore. The old conversation is kept, and the orchestrator can search it. You can do the same at any time from the ⋯ menu.
+
+### Fixed
+
+- Only the orchestrator itself can use its tools. A worker that said it was the orchestrator, or didn't say who it was, got them too. A worker can no longer act as another worker either.
+- The orchestrator no longer moves a card while its worker is still open.
+- "While you were away" no longer calls a worker finished when its session ended halfway or with an error, when it hit its usage limit, or when something it started in the background was cut off.
+- Questions that workers asked before you left, or at the end of a message, stay in "While you were away" until you answer them or the worker says it has none left. A later question no longer replaces an earlier one.
+- Ktrl no longer closes a finished worker by itself while something it started still runs.
+- Closing a worker that was started in a subfolder can now remove its worktree too.
+- When the orchestrator closes a worker and removes its worktree, the worktree now stays when Ktrl is not certain that nothing gets lost: with uncommitted changes, an unfinished merge or bisect, commits outside the worker's branch, another repo or a file such as `.env` in it, or something still running there. The branch then stays too, and the orchestrator hears where the worktree is and why. Build output such as `node_modules` goes along. Worktrees made by an older Ktrl always stay.
+- News of a finished worker no longer gets lost when you interrupt the orchestrator, when the worker is closed or when Ktrl restarts. It is not typed into a line with text or an image in it, also not with "Send them now", and a line you deleted no longer holds it back. Ktrl reads that line from the screen in Claude Code, Codex and Copilot CLI; in OpenCode and Gemini CLI it goes by the keys you type. The orchestrator's header says what updates wait for.
+- The work of a closed worker can be reviewed after its worktree is gone.
+- With long context on, the orchestrator could stop with "Prompt is too long" after it used subagents, and subagents could see parts of its conversation. They are now kept apart.
+- With long context on, auto mode's safety check was answered by billion-context, which always allowed the action. Now Claude does the check again. This uses some extra tokens.
+
+### Changed
+
+- "While you were away" shows in one look what happened: what needs you, what failed and why, what is ready to review, and what finished, also when something it started still runs. Every line opens its worker, or its card when that waits for your review. The summary stays at hand while you go through it, until you close it.
+- With long context on, `/compact` in the orchestrator didn't make room. Ktrl now stops it and points to the new button.
+
 ## 0.6.0 — 2026-12-22
 
 ### Highlights
